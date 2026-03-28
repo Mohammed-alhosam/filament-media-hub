@@ -1,0 +1,28 @@
+{
+    "name": "ministry/filament-media-hub",
+    "description": "Reusable media hub package for Laravel 12 and Filament v4 projects.",
+    "type": "library",
+    "version": "1.0.0",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "filament/filament": "^4.1",
+        "laravel/framework": "^12.0",
+        "spatie/laravel-package-tools": "^1.93",
+        "spatie/laravel-medialibrary": "^11.15"
+    },
+    "autoload": {
+        "psr-4": {
+            "Ministry\\FilamentMediaHub\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Ministry\\FilamentMediaHub\\FilamentMediaHubServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
