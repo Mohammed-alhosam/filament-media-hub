@@ -167,9 +167,22 @@ vendor/bin/pint --test
 The repository also includes:
 
 - GitHub Actions CI for PHPUnit on PHP 8.2 and 8.3
+- GitHub Actions clean-install smoke test against a fresh Laravel 12 app
 - `CONTRIBUTING.md`
 - issue templates
 - pull request template
+
+## Packagist Release Workflow
+
+The package is prepared for public Composer distribution as:
+
+```bash
+composer require alhosam/filament-media-hub
+```
+
+For release and Packagist publication steps, see:
+
+- [`docs/packagist-release-checklist.md`](docs/packagist-release-checklist.md)
 
 ## Current Status
 
@@ -186,13 +199,19 @@ The package is already being used in a production-style Laravel 12 + Filament v4
 - tourism packages
 - author profiles
 
+It has also been validated in a clean Laravel 12 application through:
+
+- a dedicated GitHub Actions `smoke-install` workflow
+- a real local smoke-test app installed through Composer path repository consumption
+
 ## Roadmap
 
-Planned hardening work:
+Current hardening status:
 
-- broader package-only test matrix
-- clean-host external installation validation
-- retirement of compatibility helper layers after API stabilization
+- package test suite: complete
+- clean-host installation validation: automated through CI
+- compatibility helper layers: retained only where they help smooth host adoption
+- Packagist release checklist: complete
 
 ## License
 

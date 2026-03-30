@@ -34,6 +34,14 @@ class FilamentMediaHubServiceProvider extends PackageServiceProvider
         $this->loadMigrationsFrom($this->getPackageBaseDir().'/database/migrations');
         $this->loadViewsFrom($this->getPackageBaseDir().'/resources/views', 'filament-media-hub');
 
+        if ($this->app->runningInConsole()) {
+            $this->publishes([
+                $this->getPackageBaseDir().'/config/filament-media-hub.php' => config_path('filament-media-hub.php'),
+            ], 'filament-media-hub-config');
+
+            $this->publishes($this->migrationPublishPaths(), 'filament-media-hub-migrations');
+        }
+
         Relation::morphMap([
             'media-asset-package' => MediaAsset::class,
             'media-folder-package' => MediaFolder::class,
@@ -44,5 +52,14 @@ class FilamentMediaHubServiceProvider extends PackageServiceProvider
     protected function getPackageBaseDir(): string
     {
         return dirname(__DIR__);
+    }
+
+    protected function migrationPublishPaths(): array
+    {
+        return collect(glob($this->getPackageBaseDir().'/database/migrations/*.php') ?: [])
+            ->mapWithKeys(fn (string $path): array => [
+                $path => database_path('migrations/'.basename($path)),
+            ])
+            ->all();
     }
 }

@@ -4,6 +4,10 @@ All notable changes to this package will be documented in this file.
 
 ## Unreleased
 
+- added a clean Laravel installation smoke test workflow
+- documented the Packagist release checklist
+- finalized public distribution guidance for `alhosam/filament-media-hub`
+
 - Renamed the package for public distribution under `alhosam/filament-media-hub`
 - Replaced older project-specific naming with reusable package-safe namespaces
 - Added standalone package tests using Orchestra Testbench
