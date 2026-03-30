@@ -28,7 +28,7 @@ Filament Media Hub provides a central media library, reusable picker fields, inl
 Install the package:
 
 ```bash
-composer require ministry/filament-media-hub
+composer require alhosam/filament-media-hub
 ```
 
 Publish the configuration and migrations:
@@ -56,7 +56,7 @@ php artisan media-hub:doctor
 Register the plugin inside your Filament panel provider:
 
 ```php
-use Ministry\FilamentMediaHub\Filament\Plugins\FilamentMediaHubPlugin;
+use Alhosam\FilamentMediaHub\Filament\Plugins\FilamentMediaHubPlugin;
 
 return $panel
     ->plugin(FilamentMediaHubPlugin::make());
@@ -69,7 +69,7 @@ The Laravel package service provider is discovered automatically through Compose
 ### Featured image
 
 ```php
-use Ministry\FilamentMediaHub\Filament\Components\MediaHubPicker;
+use Alhosam\FilamentMediaHub\Filament\Components\MediaHubPicker;
 
 MediaHubPicker::featured('hero_media_asset_id', 'Hero image');
 ```
@@ -89,7 +89,7 @@ MediaHubPicker::documents('document_media_asset_ids', 'Documents');
 ### Rich editor
 
 ```php
-use Ministry\FilamentMediaHub\Filament\Forms\Components\MediaHubRichEditor;
+use Alhosam\FilamentMediaHub\Filament\Forms\Components\MediaHubRichEditor;
 
 MediaHubRichEditor::make('body')
     ->label('Content');
@@ -125,14 +125,14 @@ If you are developing the package inside a monorepo or a shared workspace, consu
     "repositories": [
         {
             "type": "path",
-            "url": "packages/ministry/filament-media-hub",
+            "url": "packages/alhosam/filament-media-hub",
             "options": {
                 "symlink": true
             }
         }
     ],
     "require": {
-        "ministry/filament-media-hub": "^1.0"
+        "alhosam/filament-media-hub": "^1.0"
     }
 }
 ```
@@ -153,6 +153,23 @@ It validates:
 - plugin class availability
 - required database tables
 - published package CSS asset
+
+## Development
+
+Run the package tests directly from the package repository:
+
+```bash
+composer install
+composer test
+vendor/bin/pint --test
+```
+
+The repository also includes:
+
+- GitHub Actions CI for PHPUnit on PHP 8.2 and 8.3
+- `CONTRIBUTING.md`
+- issue templates
+- pull request template
 
 ## Current Status
 
@@ -180,3 +197,4 @@ Planned hardening work:
 ## License
 
 MIT
+

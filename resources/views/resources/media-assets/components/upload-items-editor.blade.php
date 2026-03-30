@@ -18,12 +18,12 @@
 <div class="media-hub-upload-browser">
     <div class="media-hub-upload-browser__header">
         <div>
-            <h3 class="media-hub-upload-browser__title">اختيار الملف النشط</h3>
-            <p class="media-hub-upload-browser__description">انقر على الملف المطلوب ليتم تحميل بياناته مباشرة في نفس النموذج بالأسفل.</p>
+            <h3 class="media-hub-upload-browser__title">ط·آ§ط·آ®ط·ع¾ط¸ظ¹ط·آ§ط·آ± ط·آ§ط¸â€‍ط¸â€¦ط¸â€‍ط¸ظ¾ ط·آ§ط¸â€‍ط¸â€ ط·آ´ط·آ·</h3>
+            <p class="media-hub-upload-browser__description">ط·آ§ط¸â€ ط¸â€ڑط·آ± ط·آ¹ط¸â€‍ط¸â€° ط·آ§ط¸â€‍ط¸â€¦ط¸â€‍ط¸ظ¾ ط·آ§ط¸â€‍ط¸â€¦ط·آ·ط¸â€‍ط¸ث†ط·آ¨ ط¸â€‍ط¸ظ¹ط·ع¾ط¸â€¦ ط·ع¾ط·آ­ط¸â€¦ط¸ظ¹ط¸â€‍ ط·آ¨ط¸ظ¹ط·آ§ط¸â€ ط·آ§ط·ع¾ط¸â€، ط¸â€¦ط·آ¨ط·آ§ط·آ´ط·آ±ط·آ© ط¸ظ¾ط¸ظ¹ ط¸â€ ط¸ظ¾ط·آ³ ط·آ§ط¸â€‍ط¸â€ ط¸â€¦ط¸ث†ط·آ°ط·آ¬ ط·آ¨ط·آ§ط¸â€‍ط·آ£ط·آ³ط¸ظ¾ط¸â€‍.</p>
         </div>
 
         <div class="media-hub-upload-browser__count">
-            {{ count($items) }} ملف مرفوع
+            {{ count($items) }} ط¸â€¦ط¸â€‍ط¸ظ¾ ط¸â€¦ط·آ±ط¸ظ¾ط¸ث†ط·آ¹
         </div>
     </div>
 
@@ -31,11 +31,11 @@
         @foreach ($items as $index => $item)
             @php
                 $isActive = $activeIndex === $index;
-                $originalName = $item['original_name'] ?? data_get($item, 'title.ar') ?? 'ملف مرفوع';
+                $originalName = $item['original_name'] ?? data_get($item, 'title.ar') ?? 'ط¸â€¦ط¸â€‍ط¸ظ¾ ط¸â€¦ط·آ±ط¸ظ¾ط¸ث†ط·آ¹';
                 $typeLabel = match ($item['type'] ?? 'document') {
-                    'image' => 'صورة',
-                    'video' => 'فيديو',
-                    default => 'مستند',
+                    'image' => 'ط·آµط¸ث†ط·آ±ط·آ©',
+                    'video' => 'ط¸ظ¾ط¸ظ¹ط·آ¯ط¸ظ¹ط¸ث†',
+                    default => 'ط¸â€¦ط·آ³ط·ع¾ط¸â€ ط·آ¯',
                 };
             @endphp
 
@@ -77,7 +77,7 @@
                 </span>
 
                 @if ($isActive)
-                    <span class="media-hub-upload-browser__active">نشط</span>
+                    <span class="media-hub-upload-browser__active">ط¸â€ ط·آ´ط·آ·</span>
                 @endif
             </button>
         @endforeach

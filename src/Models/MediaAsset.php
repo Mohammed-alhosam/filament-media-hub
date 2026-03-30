@@ -1,19 +1,17 @@
 <?php
 
-namespace Ministry\FilamentMediaHub\Models;
+namespace Alhosam\FilamentMediaHub\Models;
 
+use Alhosam\FilamentMediaHub\Concerns\HasManagedMedia;
+use Alhosam\FilamentMediaHub\Support\MediaHub;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
-use Ministry\FilamentMediaHub\Concerns\HasMinistryMedia;
-use Ministry\FilamentMediaHub\Support\MediaHub;
 use Spatie\MediaLibrary\HasMedia;
-use Spatie\MediaLibrary\MediaCollections\MediaCollection;
 use Spatie\MediaLibrary\MediaCollections\Models\Collections\MediaCollection as SpatieMediaCollection;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Spatie\Translatable\HasTranslations;
@@ -21,12 +19,12 @@ use Spatie\Translatable\HasTranslations;
 class MediaAsset extends Model implements HasMedia
 {
     use HasFactory;
-    use SoftDeletes;
+    use HasManagedMedia {
+        registerMediaConversions as protected registerManagedMediaConversions;
+    }
     use HasTranslations;
     use HasUuids;
-    use HasMinistryMedia {
-        registerMediaConversions as protected registerMinistryMediaConversions;
-    }
+    use SoftDeletes;
 
     public array $translatable = ['title', 'alt_text', 'caption', 'description', 'credit'];
 
@@ -73,7 +71,7 @@ class MediaAsset extends Model implements HasMedia
 
             if ($asset->usages()->exists()) {
                 throw ValidationException::withMessages([
-                    'asset' => 'لا يمكن حذف ملف وسائط مستخدم. أزل ارتباطه من المحتوى أولًا ثم أعد المحاولة.',
+                    'asset' => 'ظ„ط§ ظٹظ…ظƒظ† ط­ط°ظپ ظ…ظ„ظپ ظˆط³ط§ط¦ط· ظ…ط³طھط®ط¯ظ…. ط£ط²ظ„ ط§ط±طھط¨ط§ط·ظ‡ ظ…ظ† ط§ظ„ظ…ط­طھظˆظ‰ ط£ظˆظ„ظ‹ط§ ط«ظ… ط£ط¹ط¯ ط§ظ„ظ…ط­ط§ظˆظ„ط©.',
                 ]);
             }
         });
@@ -124,7 +122,7 @@ class MediaAsset extends Model implements HasMedia
             return;
         }
 
-        $this->registerMinistryMediaConversions($media);
+        $this->registerManagedMediaConversions($media);
     }
 
     public function source(): ?Media
@@ -173,7 +171,3 @@ class MediaAsset extends Model implements HasMedia
         return [config('filament-media-hub.asset_collection', 'asset')];
     }
 }
-
-
-
-

@@ -11,7 +11,7 @@
                 </span>
                 <span>
                     <span class="media-folder-name">{{ $folder->name }}</span>
-                    <span class="media-folder-meta">مجلد محذوف يمكن استعادته</span>
+                    <span class="media-folder-meta">ط¸â€¦ط·آ¬ط¸â€‍ط·آ¯ ط¸â€¦ط·آ­ط·آ°ط¸ث†ط¸ظ¾ ط¸ظ¹ط¸â€¦ط¸ئ’ط¸â€  ط·آ§ط·آ³ط·ع¾ط·آ¹ط·آ§ط·آ¯ط·ع¾ط¸â€،</span>
                 </span>
             </span>
 
@@ -22,7 +22,7 @@
             <button
                 type="button"
                 class="media-folder-action is-success"
-                title="استعادة المجلد"
+                title="ط·آ§ط·آ³ط·ع¾ط·آ¹ط·آ§ط·آ¯ط·آ© ط·آ§ط¸â€‍ط¸â€¦ط·آ¬ط¸â€‍ط·آ¯"
                 wire:click.prevent.stop="restoreFolder({{ $folder->getKey() }})"
             >
                 <x-filament::icon icon="heroicon-o-arrow-uturn-right" class="fi-icon fi-size-sm" />
@@ -40,7 +40,7 @@
                 <span>
                     <span class="media-folder-name">{{ $folder->name }}</span>
                     <span class="media-folder-meta">
-                        {{ $folder->children_count ? 'يتضمن مجلدات فرعية' : 'مجلد وسائط' }}
+                        {{ $folder->children_count ? 'ط¸ظ¹ط·ع¾ط·آ¶ط¸â€¦ط¸â€  ط¸â€¦ط·آ¬ط¸â€‍ط·آ¯ط·آ§ط·ع¾ ط¸ظ¾ط·آ±ط·آ¹ط¸ظ¹ط·آ©' : 'ط¸â€¦ط·آ¬ط¸â€‍ط·آ¯ ط¸ث†ط·آ³ط·آ§ط·آ¦ط·آ·' }}
                     </span>
                 </span>
             </span>
@@ -52,7 +52,7 @@
             <button
                 type="button"
                 class="media-folder-action"
-                title="تعديل المجلد"
+                title="ط·ع¾ط·آ¹ط·آ¯ط¸ظ¹ط¸â€‍ ط·آ§ط¸â€‍ط¸â€¦ط·آ¬ط¸â€‍ط·آ¯"
                 wire:click.prevent.stop="openEditFolderModal({{ $folder->getKey() }})"
             >
                 <x-filament::icon icon="heroicon-o-pencil-square" class="fi-icon fi-size-sm" />
@@ -61,7 +61,7 @@
             <button
                 type="button"
                 class="media-folder-action is-danger"
-                title="حذف المجلد"
+                title="ط·آ­ط·آ°ط¸ظ¾ ط·آ§ط¸â€‍ط¸â€¦ط·آ¬ط¸â€‍ط·آ¯"
                 wire:click.prevent.stop="requestDeleteFolder({{ $folder->getKey() }})"
             >
                 <x-filament::icon icon="heroicon-o-trash" class="fi-icon fi-size-sm" />

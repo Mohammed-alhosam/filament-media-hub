@@ -1,10 +1,11 @@
 <?php
 
-namespace Ministry\FilamentMediaHub\Support;
+namespace Alhosam\FilamentMediaHub\Support;
 
-use Ministry\FilamentMediaHub\Models\MediaAsset;
-use Ministry\FilamentMediaHub\Models\MediaFolder;
-use Ministry\FilamentMediaHub\Models\MediaUsage;
+use Alhosam\FilamentMediaHub\Models\MediaAsset;
+use Alhosam\FilamentMediaHub\Models\MediaFolder;
+use Alhosam\FilamentMediaHub\Models\MediaUsage;
+use App\Models\User;
 
 class MediaHub
 {
@@ -26,10 +27,6 @@ class MediaHub
     public static function userModel(): string
     {
         return config('filament-media-hub.models.user')
-            ?? config('auth.providers.users.model', \App\Models\User::class);
+            ?? config('auth.providers.users.model', User::class);
     }
 }
-
-
-
-

@@ -1,31 +1,31 @@
 <?php
 
-namespace Ministry\FilamentMediaHub\Filament\Resources\MediaAssets;
+namespace Alhosam\FilamentMediaHub\Filament\Resources\MediaAssets;
 
+use Alhosam\FilamentMediaHub\Filament\Resources\MediaAssets\Pages\CreateMediaAsset;
+use Alhosam\FilamentMediaHub\Filament\Resources\MediaAssets\Pages\EditMediaAsset;
+use Alhosam\FilamentMediaHub\Filament\Resources\MediaAssets\Pages\ListMediaAssets;
+use Alhosam\FilamentMediaHub\Filament\Resources\MediaAssets\RelationManagers\MediaUsagesRelationManager;
+use Alhosam\FilamentMediaHub\Filament\Resources\MediaAssets\Schemas\MediaAssetForm;
+use Alhosam\FilamentMediaHub\Filament\Resources\MediaAssets\Tables\MediaAssetsTable;
+use Alhosam\FilamentMediaHub\Models\MediaAsset;
+use Alhosam\FilamentMediaHub\Support\MediaHub;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
-use Ministry\FilamentMediaHub\Filament\Resources\MediaAssets\Pages\CreateMediaAsset;
-use Ministry\FilamentMediaHub\Filament\Resources\MediaAssets\Pages\EditMediaAsset;
-use Ministry\FilamentMediaHub\Filament\Resources\MediaAssets\Pages\ListMediaAssets;
-use Ministry\FilamentMediaHub\Filament\Resources\MediaAssets\RelationManagers\MediaUsagesRelationManager;
-use Ministry\FilamentMediaHub\Filament\Resources\MediaAssets\Schemas\MediaAssetForm;
-use Ministry\FilamentMediaHub\Filament\Resources\MediaAssets\Tables\MediaAssetsTable;
-use Ministry\FilamentMediaHub\Models\MediaAsset;
-use Ministry\FilamentMediaHub\Support\MediaHub;
 
 class MediaAssetResource extends Resource
 {
-    protected static string | BackedEnum | null $navigationIcon = Heroicon::OutlinedPhoto;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPhoto;
 
-    protected static string | \UnitEnum | null $navigationGroup = 'الصفحة الرئيسية والإعدادات';
+    protected static string|\UnitEnum|null $navigationGroup = 'ط§ظ„طµظپط­ط© ط§ظ„ط±ط¦ظٹط³ظٹط© ظˆط§ظ„ط¥ط¹ط¯ط§ط¯ط§طھ';
 
-    protected static ?string $modelLabel = 'أصل وسائط';
+    protected static ?string $modelLabel = 'ط£طµظ„ ظˆط³ط§ط¦ط·';
 
-    protected static ?string $pluralModelLabel = 'مكتبة الوسائط';
+    protected static ?string $pluralModelLabel = 'ظ…ظƒطھط¨ط© ط§ظ„ظˆط³ط§ط¦ط·';
 
     protected static ?int $navigationSort = 70;
 

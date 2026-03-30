@@ -1,8 +1,8 @@
 <?php
 
-namespace Ministry\FilamentMediaHub\Contracts;
+namespace Alhosam\FilamentMediaHub\Contracts;
 
-use Ministry\FilamentMediaHub\Models\MediaAsset;
+use Alhosam\FilamentMediaHub\Models\MediaAsset;
 
 interface MediaAssetRepositoryInterface
 {
@@ -12,7 +12,3 @@ interface MediaAssetRepositoryInterface
 
     public function findByUuid(string $uuid): ?MediaAsset;
 }
-
-
-
-

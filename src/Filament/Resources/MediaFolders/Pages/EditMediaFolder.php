@@ -1,8 +1,8 @@
 <?php
 
-namespace Ministry\FilamentMediaHub\Filament\Resources\MediaFolders\Pages;
+namespace Alhosam\FilamentMediaHub\Filament\Resources\MediaFolders\Pages;
 
-use Ministry\FilamentMediaHub\Filament\Resources\MediaFolders\MediaFolderResource;
+use Alhosam\FilamentMediaHub\Filament\Resources\MediaFolders\MediaFolderResource;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 
@@ -17,8 +17,3 @@ class EditMediaFolder extends EditRecord
         ];
     }
 }
-
-
-
-
-

@@ -1,10 +1,10 @@
 <?php
 
-namespace Ministry\FilamentMediaHub\Filament\Resources\MediaAssets\Pages;
+namespace Alhosam\FilamentMediaHub\Filament\Resources\MediaAssets\Pages;
 
-use Ministry\FilamentMediaHub\Filament\Resources\MediaAssets\MediaAssetResource;
-use Ministry\FilamentMediaHub\Models\MediaAsset;
-use Ministry\FilamentMediaHub\Models\MediaFolder;
+use Alhosam\FilamentMediaHub\Filament\Resources\MediaAssets\MediaAssetResource;
+use Alhosam\FilamentMediaHub\Models\MediaAsset;
+use Alhosam\FilamentMediaHub\Models\MediaFolder;
 use Filament\Actions\Action;
 use Filament\Actions\CreateAction;
 use Filament\Forms\Components\Select;
@@ -28,14 +28,14 @@ class ListMediaAssets extends ListRecords
 
     protected string $view = 'filament-media-hub::resources.media-assets.pages.library';
 
-    protected Width | string | null $maxContentWidth = 'full';
+    protected Width|string|null $maxContentWidth = 'full';
 
     protected function getHeaderActions(): array
     {
         if ($this->isTrashView()) {
             return [
                 Action::make('backToLibrary')
-                    ->label('العودة إلى المكتبة')
+                    ->label('ط§ظ„ط¹ظˆط¯ط© ط¥ظ„ظ‰ ط§ظ„ظ…ظƒطھط¨ط©')
                     ->url($this->getLibraryUrl([
                         'scope' => null,
                         'folder' => null,
@@ -46,10 +46,10 @@ class ListMediaAssets extends ListRecords
 
         return [
             CreateAction::make()
-                ->label('رفع ملفات'),
+                ->label('ط±ظپط¹ ظ…ظ„ظپط§طھ'),
             $this->createFolderAction(),
             Action::make('openTrash')
-                ->label('سلة المحذوفات')
+                ->label('ط³ظ„ط© ط§ظ„ظ…ط­ط°ظˆظپط§طھ')
                 ->icon('heroicon-o-trash')
                 ->url($this->getLibraryUrl([
                     'scope' => 'trash',
@@ -64,11 +64,11 @@ class ListMediaAssets extends ListRecords
     protected function createFolderAction(): Action
     {
         return Action::make('createFolder')
-            ->label('إضافة مجلد')
+            ->label('ط¥ط¶ط§ظپط© ظ…ط¬ظ„ط¯')
             ->icon('heroicon-o-folder-plus')
-            ->modalHeading('إضافة مجلد جديد')
-            ->modalDescription('أنشئ مجلدًا جديدًا داخل المكتبة دون مغادرة الصفحة.')
-            ->modalSubmitActionLabel('إنشاء المجلد')
+            ->modalHeading('ط¥ط¶ط§ظپط© ظ…ط¬ظ„ط¯ ط¬ط¯ظٹط¯')
+            ->modalDescription('ط£ظ†ط´ط¦ ظ…ط¬ظ„ط¯ظ‹ط§ ط¬ط¯ظٹط¯ظ‹ط§ ط¯ط§ط®ظ„ ط§ظ„ظ…ظƒطھط¨ط© ط¯ظˆظ† ظ…ط؛ط§ط¯ط±ط© ط§ظ„طµظپط­ط©.')
+            ->modalSubmitActionLabel('ط¥ظ†ط´ط§ط، ط§ظ„ظ…ط¬ظ„ط¯')
             ->form($this->getFolderFormSchema())
             ->fillForm(fn (): array => [
                 'parent_id' => $this->getDefaultParentFolderId(),
@@ -81,8 +81,8 @@ class ListMediaAssets extends ListRecords
                 if (MediaFolder::nameExistsInLevel((string) data_get($data, 'name'), $parentId)) {
                     Notification::make()
                         ->danger()
-                        ->title('اسم المجلد مستخدم بالفعل في هذا المستوى')
-                        ->body('اختر اسمًا مختلفًا أو غيّر المجلد الأب قبل الحفظ.')
+                        ->title('ط§ط³ظ… ط§ظ„ظ…ط¬ظ„ط¯ ظ…ط³طھط®ط¯ظ… ط¨ط§ظ„ظپط¹ظ„ ظپظٹ ظ‡ط°ط§ ط§ظ„ظ…ط³طھظˆظ‰')
+                        ->body('ط§ط®طھط± ط§ط³ظ…ظ‹ط§ ظ…ط®طھظ„ظپظ‹ط§ ط£ظˆ ط؛ظٹظ‘ط± ط§ظ„ظ…ط¬ظ„ط¯ ط§ظ„ط£ط¨ ظ‚ط¨ظ„ ط§ظ„ط­ظپط¸.')
                         ->send();
 
                     return;
@@ -92,7 +92,7 @@ class ListMediaAssets extends ListRecords
 
                 Notification::make()
                     ->success()
-                    ->title('تم إنشاء المجلد بنجاح')
+                    ->title('طھظ… ط¥ظ†ط´ط§ط، ط§ظ„ظ…ط¬ظ„ط¯ ط¨ظ†ط¬ط§ط­')
                     ->send();
 
                 $this->redirect($this->getLibraryUrl([
@@ -105,9 +105,9 @@ class ListMediaAssets extends ListRecords
     protected function editFolderAction(): Action
     {
         return Action::make('editFolder')
-            ->modalHeading('تعديل المجلد')
-            ->modalDescription('حدّث بيانات المجلد من داخل مكتبة الوسائط.')
-            ->modalSubmitActionLabel('حفظ التعديلات')
+            ->modalHeading('طھط¹ط¯ظٹظ„ ط§ظ„ظ…ط¬ظ„ط¯')
+            ->modalDescription('ط­ط¯ظ‘ط« ط¨ظٹط§ظ†ط§طھ ط§ظ„ظ…ط¬ظ„ط¯ ظ…ظ† ط¯ط§ط®ظ„ ظ…ظƒطھط¨ط© ط§ظ„ظˆط³ط§ط¦ط·.')
+            ->modalSubmitActionLabel('ط­ظپط¸ ط§ظ„طھط¹ط¯ظٹظ„ط§طھ')
             ->form($this->getFolderFormSchema())
             ->mountUsing(function (Action $action, Schema $schema): void {
                 $folder = MediaFolder::query()->findOrFail((int) ($action->getArguments()['folder'] ?? 0));
@@ -126,8 +126,8 @@ class ListMediaAssets extends ListRecords
                 if (! $folder->canMoveToParent($parentId)) {
                     Notification::make()
                         ->danger()
-                        ->title('لا يمكن جعل المجلد الأب أحد أبنائه أو نفسه')
-                        ->body('اختر مجلدًا أعلى في الشجرة أو اترك الحقل فارغًا لوضعه في الجذر.')
+                        ->title('ظ„ط§ ظٹظ…ظƒظ† ط¬ط¹ظ„ ط§ظ„ظ…ط¬ظ„ط¯ ط§ظ„ط£ط¨ ط£ط­ط¯ ط£ط¨ظ†ط§ط¦ظ‡ ط£ظˆ ظ†ظپط³ظ‡')
+                        ->body('ط§ط®طھط± ظ…ط¬ظ„ط¯ظ‹ط§ ط£ط¹ظ„ظ‰ ظپظٹ ط§ظ„ط´ط¬ط±ط© ط£ظˆ ط§طھط±ظƒ ط§ظ„ط­ظ‚ظ„ ظپط§ط±ط؛ظ‹ط§ ظ„ظˆط¶ط¹ظ‡ ظپظٹ ط§ظ„ط¬ط°ط±.')
                         ->send();
 
                     return;
@@ -136,8 +136,8 @@ class ListMediaAssets extends ListRecords
                 if (MediaFolder::nameExistsInLevel((string) data_get($data, 'name'), $parentId, $folder->getKey())) {
                     Notification::make()
                         ->danger()
-                        ->title('اسم المجلد مستخدم بالفعل في هذا المستوى')
-                        ->body('لا يمكن حفظ المجلد داخل هذا الأب لأن اسمًا مطابقًا موجود مسبقًا.')
+                        ->title('ط§ط³ظ… ط§ظ„ظ…ط¬ظ„ط¯ ظ…ط³طھط®ط¯ظ… ط¨ط§ظ„ظپط¹ظ„ ظپظٹ ظ‡ط°ط§ ط§ظ„ظ…ط³طھظˆظ‰')
+                        ->body('ظ„ط§ ظٹظ…ظƒظ† ط­ظپط¸ ط§ظ„ظ…ط¬ظ„ط¯ ط¯ط§ط®ظ„ ظ‡ط°ط§ ط§ظ„ط£ط¨ ظ„ط£ظ† ط§ط³ظ…ظ‹ط§ ظ…ط·ط§ط¨ظ‚ظ‹ط§ ظ…ظˆط¬ظˆط¯ ظ…ط³ط¨ظ‚ظ‹ط§.')
                         ->send();
 
                     return;
@@ -147,7 +147,7 @@ class ListMediaAssets extends ListRecords
 
                 Notification::make()
                     ->success()
-                    ->title('تم تحديث المجلد')
+                    ->title('طھظ… طھط­ط¯ظٹط« ط§ظ„ظ…ط¬ظ„ط¯')
                     ->send();
             });
     }
@@ -155,13 +155,13 @@ class ListMediaAssets extends ListRecords
     protected function deleteFolderAction(): Action
     {
         return Action::make('deleteFolder')
-            ->modalHeading('حذف المجلد')
-            ->modalDescription('إذا كان المجلد يحتوي على مجلدات فرعية أو ملفات، اختر وجهة لنقلها قبل الحذف.')
-            ->modalSubmitActionLabel('نقل المحتويات ثم الحذف')
+            ->modalHeading('ط­ط°ظپ ط§ظ„ظ…ط¬ظ„ط¯')
+            ->modalDescription('ط¥ط°ط§ ظƒط§ظ† ط§ظ„ظ…ط¬ظ„ط¯ ظٹط­طھظˆظٹ ط¹ظ„ظ‰ ظ…ط¬ظ„ط¯ط§طھ ظپط±ط¹ظٹط© ط£ظˆ ظ…ظ„ظپط§طھطŒ ط§ط®طھط± ظˆط¬ظ‡ط© ظ„ظ†ظ‚ظ„ظ‡ط§ ظ‚ط¨ظ„ ط§ظ„ط­ط°ظپ.')
+            ->modalSubmitActionLabel('ظ†ظ‚ظ„ ط§ظ„ظ…ط­طھظˆظٹط§طھ ط«ظ… ط§ظ„ط­ط°ظپ')
             ->color('danger')
             ->form([
                 Select::make('target_folder_id')
-                    ->label('انقل المحتويات إلى')
+                    ->label('ط§ظ†ظ‚ظ„ ط§ظ„ظ…ط­طھظˆظٹط§طھ ط¥ظ„ظ‰')
                     ->options(
                         fn (Action $action): array => $this->getFolderMoveOptions(
                             (int) ($action->getArguments()['folder'] ?? 0),
@@ -170,7 +170,7 @@ class ListMediaAssets extends ListRecords
                     ->searchable()
                     ->preload()
                     ->native(false)
-                    ->placeholder('اختر مجلدًا آخر أو الجذر'),
+                    ->placeholder('ط§ط®طھط± ظ…ط¬ظ„ط¯ظ‹ط§ ط¢ط®ط± ط£ظˆ ط§ظ„ط¬ط°ط±'),
             ])
             ->action(function (array $data, Action $action): void {
                 $this->deleteFolderWithTransfer(
@@ -211,19 +211,19 @@ class ListMediaAssets extends ListRecords
             'selectedAssetsCount' => count($this->selectedAssetIds),
             'isTrashView' => $this->isTrashView(),
             'typeOptions' => [
-                '' => 'كل الأنواع',
-                'image' => 'صور',
-                'video' => 'فيديو',
-                'document' => 'مستندات',
+                '' => 'ظƒظ„ ط§ظ„ط£ظ†ظˆط§ط¹',
+                'image' => 'طµظˆط±',
+                'video' => 'ظپظٹط¯ظٹظˆ',
+                'document' => 'ظ…ط³طھظ†ط¯ط§طھ',
             ],
             'sortOptions' => [
-                'date_desc' => 'الأحدث أولًا',
-                'date_asc' => 'الأقدم أولًا',
-                'name_asc' => 'الاسم من أ إلى ي',
-                'name_desc' => 'الاسم من ي إلى أ',
-                'type_asc' => 'حسب النوع',
-                'usage_desc' => 'الأكثر استخدامًا',
-                'usage_asc' => 'الأقل استخدامًا',
+                'date_desc' => 'ط§ظ„ط£ط­ط¯ط« ط£ظˆظ„ظ‹ط§',
+                'date_asc' => 'ط§ظ„ط£ظ‚ط¯ظ… ط£ظˆظ„ظ‹ط§',
+                'name_asc' => 'ط§ظ„ط§ط³ظ… ظ…ظ† ط£ ط¥ظ„ظ‰ ظٹ',
+                'name_desc' => 'ط§ظ„ط§ط³ظ… ظ…ظ† ظٹ ط¥ظ„ظ‰ ط£',
+                'type_asc' => 'ط­ط³ط¨ ط§ظ„ظ†ظˆط¹',
+                'usage_desc' => 'ط§ظ„ط£ظƒط«ط± ط§ط³طھط®ط¯ط§ظ…ظ‹ط§',
+                'usage_asc' => 'ط§ظ„ط£ظ‚ظ„ ط§ط³طھط®ط¯ط§ظ…ظ‹ط§',
             ],
         ];
     }
@@ -232,11 +232,11 @@ class ListMediaAssets extends ListRecords
     {
         return [
             TextInput::make('name')
-                ->label('اسم المجلد')
+                ->label('ط§ط³ظ… ط§ظ„ظ…ط¬ظ„ط¯')
                 ->required()
                 ->maxLength(255),
             Select::make('parent_id')
-                ->label('المجلد الأب')
+                ->label('ط§ظ„ظ…ط¬ظ„ط¯ ط§ظ„ط£ط¨')
                 ->options(
                     fn (Action $action): array => $this->getAvailableParentFolderOptions(
                         (int) ($action->getArguments()['folder'] ?? 0),
@@ -246,11 +246,11 @@ class ListMediaAssets extends ListRecords
                 ->preload()
                 ->native(false),
             TextInput::make('sort_order')
-                ->label('الترتيب')
+                ->label('ط§ظ„طھط±طھظٹط¨')
                 ->numeric()
                 ->default(0),
             Toggle::make('is_active')
-                ->label('نشط')
+                ->label('ظ†ط´ط·')
                 ->default(true),
         ];
     }
@@ -276,7 +276,7 @@ class ListMediaAssets extends ListRecords
 
     protected function getFolderMoveOptions(int $currentFolderId): array
     {
-        return ['__root__' => 'الجذر'] + $this->getAvailableParentFolderOptions($currentFolderId);
+        return ['__root__' => 'ط§ظ„ط¬ط°ط±'] + $this->getAvailableParentFolderOptions($currentFolderId);
     }
 
     public function updatedSelectedAssetIds(): void
@@ -310,8 +310,8 @@ class ListMediaAssets extends ListRecords
         if (! static::getResource()::canDelete($asset)) {
             Notification::make()
                 ->danger()
-                ->title('لا يمكن حذف هذا الملف')
-                ->body('الملف مستخدم حاليًا داخل محتوى موجود، ويجب إزالة استخدامه أولًا.')
+                ->title('ظ„ط§ ظٹظ…ظƒظ† ط­ط°ظپ ظ‡ط°ط§ ط§ظ„ظ…ظ„ظپ')
+                ->body('ط§ظ„ظ…ظ„ظپ ظ…ط³طھط®ط¯ظ… ط­ط§ظ„ظٹظ‹ط§ ط¯ط§ط®ظ„ ظ…ط­طھظˆظ‰ ظ…ظˆط¬ظˆط¯طŒ ظˆظٹط¬ط¨ ط¥ط²ط§ظ„ط© ط§ط³طھط®ط¯ط§ظ…ظ‡ ط£ظˆظ„ظ‹ط§.')
                 ->send();
 
             return;
@@ -322,8 +322,8 @@ class ListMediaAssets extends ListRecords
         } catch (ValidationException $exception) {
             Notification::make()
                 ->danger()
-                ->title('لا يمكن حذف هذا الملف')
-                ->body(collect($exception->errors())->flatten()->first() ?? 'الملف مستخدم حاليًا داخل محتوى آخر.')
+                ->title('ظ„ط§ ظٹظ…ظƒظ† ط­ط°ظپ ظ‡ط°ط§ ط§ظ„ظ…ظ„ظپ')
+                ->body(collect($exception->errors())->flatten()->first() ?? 'ط§ظ„ظ…ظ„ظپ ظ…ط³طھط®ط¯ظ… ط­ط§ظ„ظٹظ‹ط§ ط¯ط§ط®ظ„ ظ…ط­طھظˆظ‰ ط¢ط®ط±.')
                 ->send();
 
             return;
@@ -333,7 +333,7 @@ class ListMediaAssets extends ListRecords
 
         Notification::make()
             ->success()
-            ->title('تم نقل الملف إلى سلة المحذوفات')
+            ->title('طھظ… ظ†ظ‚ظ„ ط§ظ„ظ…ظ„ظپ ط¥ظ„ظ‰ ط³ظ„ط© ط§ظ„ظ…ط­ط°ظˆظپط§طھ')
             ->send();
     }
 
@@ -354,7 +354,7 @@ class ListMediaAssets extends ListRecords
 
         Notification::make()
             ->success()
-            ->title('تمت استعادة الملف')
+            ->title('طھظ…طھ ط§ط³طھط¹ط§ط¯ط© ط§ظ„ظ…ظ„ظپ')
             ->send();
     }
 
@@ -375,7 +375,7 @@ class ListMediaAssets extends ListRecords
 
         Notification::make()
             ->success()
-            ->title('تمت استعادة المجلد')
+            ->title('طھظ…طھ ط§ط³طھط¹ط§ط¯ط© ط§ظ„ظ…ط¬ظ„ط¯')
             ->send();
     }
 
@@ -390,7 +390,7 @@ class ListMediaAssets extends ListRecords
 
             Notification::make()
                 ->success()
-                ->title('تم نقل المجلد إلى سلة المحذوفات')
+                ->title('طھظ… ظ†ظ‚ظ„ ط§ظ„ظ…ط¬ظ„ط¯ ط¥ظ„ظ‰ ط³ظ„ط© ط§ظ„ظ…ط­ط°ظˆظپط§طھ')
                 ->send();
 
             if ($this->getActiveFolderId() === $folderId) {
@@ -424,7 +424,7 @@ class ListMediaAssets extends ListRecords
         if ($hasContents && blank($targetFolderValue)) {
             Notification::make()
                 ->danger()
-                ->title('يجب اختيار وجهة لنقل محتويات المجلد قبل الحذف')
+                ->title('ظٹط¬ط¨ ط§ط®طھظٹط§ط± ظˆط¬ظ‡ط© ظ„ظ†ظ‚ظ„ ظ…ط­طھظˆظٹط§طھ ط§ظ„ظ…ط¬ظ„ط¯ ظ‚ط¨ظ„ ط§ظ„ط­ط°ظپ')
                 ->send();
 
             return false;
@@ -439,7 +439,7 @@ class ListMediaAssets extends ListRecords
         if (filled($targetFolderId) && ! $folder->canMoveToParent($targetFolderId)) {
             Notification::make()
                 ->danger()
-                ->title('لا يمكن نقل المحتويات إلى هذا المجلد')
+                ->title('ظ„ط§ ظٹظ…ظƒظ† ظ†ظ‚ظ„ ط§ظ„ظ…ط­طھظˆظٹط§طھ ط¥ظ„ظ‰ ظ‡ط°ط§ ط§ظ„ظ…ط¬ظ„ط¯')
                 ->send();
 
             return false;
@@ -458,8 +458,8 @@ class ListMediaAssets extends ListRecords
         if ($conflictingNames !== []) {
             Notification::make()
                 ->danger()
-                ->title('تعذر حذف المجلد بسبب تعارض أسماء في الوجهة الجديدة')
-                ->body('الأسماء المتعارضة: ' . implode('، ', $conflictingNames))
+                ->title('طھط¹ط°ط± ط­ط°ظپ ط§ظ„ظ…ط¬ظ„ط¯ ط¨ط³ط¨ط¨ طھط¹ط§ط±ط¶ ط£ط³ظ…ط§ط، ظپظٹ ط§ظ„ظˆط¬ظ‡ط© ط§ظ„ط¬ط¯ظٹط¯ط©')
+                ->body('ط§ظ„ط£ط³ظ…ط§ط، ط§ظ„ظ…طھط¹ط§ط±ط¶ط©: '.implode('طŒ ', $conflictingNames))
                 ->send();
 
             return false;
@@ -480,7 +480,7 @@ class ListMediaAssets extends ListRecords
 
         Notification::make()
             ->success()
-            ->title('تم نقل المحتويات وحذف المجلد')
+            ->title('طھظ… ظ†ظ‚ظ„ ط§ظ„ظ…ط­طھظˆظٹط§طھ ظˆط­ط°ظپ ط§ظ„ظ…ط¬ظ„ط¯')
             ->send();
 
         if ($wasActiveFolder) {
@@ -526,15 +526,15 @@ class ListMediaAssets extends ListRecords
         if ($deletedCount > 0) {
             Notification::make()
                 ->success()
-                ->title("تم نقل {$deletedCount} ملف إلى سلة المحذوفات")
+                ->title("طھظ… ظ†ظ‚ظ„ {$deletedCount} ظ…ظ„ظپ ط¥ظ„ظ‰ ط³ظ„ط© ط§ظ„ظ…ط­ط°ظˆظپط§طھ")
                 ->send();
         }
 
         if ($protectedCount > 0) {
             Notification::make()
                 ->warning()
-                ->title("تم تجاوز {$protectedCount} ملف مستخدم")
-                ->body('لم يتم حذف الملفات المرتبطة بمحتوى موجود. أزل الاستخدام أولًا إذا كنت تريد حذفها.')
+                ->title("طھظ… طھط¬ط§ظˆط² {$protectedCount} ظ…ظ„ظپ ظ…ط³طھط®ط¯ظ…")
+                ->body('ظ„ظ… ظٹطھظ… ط­ط°ظپ ط§ظ„ظ…ظ„ظپط§طھ ط§ظ„ظ…ط±طھط¨ط·ط© ط¨ظ…ط­طھظˆظ‰ ظ…ظˆط¬ظˆط¯. ط£ط²ظ„ ط§ظ„ط§ط³طھط®ط¯ط§ظ… ط£ظˆظ„ظ‹ط§ ط¥ط°ط§ ظƒظ†طھ طھط±ظٹط¯ ط­ط°ظپظ‡ط§.')
                 ->send();
         }
     }
@@ -700,7 +700,7 @@ class ListMediaAssets extends ListRecords
         if ($this->isTrashView()) {
             return collect([
                 [
-                    'label' => 'الجذر',
+                    'label' => 'ط§ظ„ط¬ط°ط±',
                     'url' => $this->getLibraryUrl([
                         'scope' => null,
                         'folder' => null,
@@ -708,7 +708,7 @@ class ListMediaAssets extends ListRecords
                     ]),
                 ],
                 [
-                    'label' => 'سلة المحذوفات',
+                    'label' => 'ط³ظ„ط© ط§ظ„ظ…ط­ط°ظˆظپط§طھ',
                     'url' => $this->getLibraryUrl([
                         'scope' => 'trash',
                         'folder' => null,
@@ -735,7 +735,7 @@ class ListMediaAssets extends ListRecords
 
         $breadcrumbs = collect([
             [
-                'label' => 'الجذر',
+                'label' => 'ط§ظ„ط¬ط°ط±',
                 'url' => $this->getLibraryUrl([
                     'folder' => null,
                     'mediaPage' => null,
@@ -745,7 +745,7 @@ class ListMediaAssets extends ListRecords
 
         if ($this->getActiveFolderId() === -1) {
             $breadcrumbs->push([
-                'label' => 'غير مصنف',
+                'label' => 'ط؛ظٹط± ظ…طµظ†ظپ',
                 'url' => $this->getLibraryUrl([
                     'folder' => -1,
                     'mediaPage' => null,
@@ -847,9 +847,3 @@ class ListMediaAssets extends ListRecords
         return $this->getScope() === 'trash';
     }
 }
-
-
-
-
-
-

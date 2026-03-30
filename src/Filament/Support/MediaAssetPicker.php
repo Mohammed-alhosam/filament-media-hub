@@ -1,13 +1,13 @@
 <?php
 
-namespace Ministry\FilamentMediaHub\Filament\Support;
+namespace Alhosam\FilamentMediaHub\Filament\Support;
 
+use Alhosam\FilamentMediaHub\Filament\Components\MediaHubPicker as MediaHubPickerField;
 use Filament\Forms\Components\FileUpload;
 use Filament\Schemas\Components\Section;
-use Ministry\FilamentMediaHub\Filament\Components\MediaHubPicker as MediaHubPickerField;
 
 /**
- * @deprecated Prefer \Ministry\FilamentMediaHub\Filament\Components\MediaHubPicker directly.
+ * @deprecated Prefer \Alhosam\FilamentMediaHub\Filament\Components\MediaHubPicker directly.
  * This helper remains only for backward compatibility with older host resources.
  */
 class MediaAssetPicker
@@ -15,7 +15,7 @@ class MediaAssetPicker
     public static function featured(
         string $assetField = 'featured_media_asset_id',
         string $uploadField = 'new_featured_media_asset',
-        string $label = 'الصورة الرئيسية',
+        string $label = 'ط§ظ„طµظˆط±ط© ط§ظ„ط±ط¦ظٹط³ظٹط©',
         bool $libraryOnly = false,
     ): Section {
         return self::makeSection(
@@ -24,7 +24,7 @@ class MediaAssetPicker
             uploadField: $uploadField,
             types: ['image'],
             multiple: false,
-            uploadLabel: 'أو ارفع صورة جديدة',
+            uploadLabel: 'ط£ظˆ ط§ط±ظپط¹ طµظˆط±ط© ط¬ط¯ظٹط¯ط©',
             libraryOnly: $libraryOnly,
         );
     }
@@ -32,7 +32,7 @@ class MediaAssetPicker
     public static function gallery(
         string $assetField = 'gallery_media_asset_ids',
         string $uploadField = 'new_gallery_media_assets',
-        string $label = 'معرض الصور',
+        string $label = 'ظ…ط¹ط±ط¶ ط§ظ„طµظˆط±',
         bool $libraryOnly = false,
     ): Section {
         return self::makeSection(
@@ -41,7 +41,7 @@ class MediaAssetPicker
             uploadField: $uploadField,
             types: ['image'],
             multiple: true,
-            uploadLabel: 'أو ارفع صورًا جديدة',
+            uploadLabel: 'ط£ظˆ ط§ط±ظپط¹ طµظˆط±ظ‹ط§ ط¬ط¯ظٹط¯ط©',
             libraryOnly: $libraryOnly,
         );
     }
@@ -49,7 +49,7 @@ class MediaAssetPicker
     public static function documents(
         string $assetField = 'document_media_asset_ids',
         string $uploadField = 'new_document_media_assets',
-        string $label = 'المرفقات',
+        string $label = 'ط§ظ„ظ…ط±ظپظ‚ط§طھ',
         bool $libraryOnly = false,
     ): Section {
         return self::makeSection(
@@ -58,7 +58,7 @@ class MediaAssetPicker
             uploadField: $uploadField,
             types: ['document'],
             multiple: true,
-            uploadLabel: 'أو ارفع ملفات جديدة',
+            uploadLabel: 'ط£ظˆ ط§ط±ظپط¹ ظ…ظ„ظپط§طھ ط¬ط¯ظٹط¯ط©',
             libraryOnly: $libraryOnly,
         );
     }
@@ -103,7 +103,7 @@ class MediaAssetPicker
             ->previewable()
             ->openable()
             ->downloadable()
-            ->helperText('سينشأ أصل وسائط جديد في المكتبة عند حفظ السجل.');
+            ->helperText('ط³ظٹظ†ط´ط£ ط£طµظ„ ظˆط³ط§ط¦ط· ط¬ط¯ظٹط¯ ظپظٹ ط§ظ„ظ…ظƒطھط¨ط© ط¹ظ†ط¯ ط­ظپط¸ ط§ظ„ط³ط¬ظ„.');
 
         if ($image) {
             $field

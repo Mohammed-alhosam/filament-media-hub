@@ -1,9 +1,9 @@
 @php
     /** @var \App\Models\MediaAsset $asset */
     $typeLabels = [
-        'image' => 'صورة',
-        'video' => 'فيديو',
-        'document' => 'مستند',
+        'image' => 'ط·آµط¸ث†ط·آ±ط·آ©',
+        'video' => 'ط¸ظ¾ط¸ظ¹ط·آ¯ط¸ظ¹ط¸ث†',
+        'document' => 'ط¸â€¦ط·آ³ط·ع¾ط¸â€ ط·آ¯',
     ];
     $size = \App\Filament\Resources\MediaAssets\Tables\MediaAssetsTable::formatBytes($asset->size);
     $canDeleteAsset = \App\Filament\Resources\MediaAssets\MediaAssetResource::canDelete($asset);
@@ -11,7 +11,7 @@
 
 <div class="media-asset-card">
     @if (! ($isTrashView ?? false))
-        <label class="media-asset-select" title="تحديد الملف">
+        <label class="media-asset-select" title="ط·ع¾ط·آ­ط·آ¯ط¸ظ¹ط·آ¯ ط·آ§ط¸â€‍ط¸â€¦ط¸â€‍ط¸ظ¾">
             <input
                 type="checkbox"
                 value="{{ $asset->getKey() }}"
@@ -24,7 +24,7 @@
         <button
             type="button"
             class="media-asset-action is-success"
-            title="استعادة الملف"
+            title="ط·آ§ط·آ³ط·ع¾ط·آ¹ط·آ§ط·آ¯ط·آ© ط·آ§ط¸â€‍ط¸â€¦ط¸â€‍ط¸ظ¾"
             wire:click="restoreAsset({{ $asset->getKey() }})"
         >
             <x-filament::icon icon="heroicon-o-arrow-uturn-right" class="fi-icon fi-size-sm" />
@@ -33,9 +33,9 @@
         <button
             type="button"
             class="media-asset-action is-danger"
-            title="حذف الملف"
+            title="ط·آ­ط·آ°ط¸ظ¾ ط·آ§ط¸â€‍ط¸â€¦ط¸â€‍ط¸ظ¾"
             wire:click="deleteAsset({{ $asset->getKey() }})"
-            wire:confirm="هل تريد نقل هذا الملف إلى سلة المحذوفات؟"
+            wire:confirm="ط¸â€،ط¸â€‍ ط·ع¾ط·آ±ط¸ظ¹ط·آ¯ ط¸â€ ط¸â€ڑط¸â€‍ ط¸â€،ط·آ°ط·آ§ ط·آ§ط¸â€‍ط¸â€¦ط¸â€‍ط¸ظ¾ ط·آ¥ط¸â€‍ط¸â€° ط·آ³ط¸â€‍ط·آ© ط·آ§ط¸â€‍ط¸â€¦ط·آ­ط·آ°ط¸ث†ط¸ظ¾ط·آ§ط·ع¾ط·ع؛"
         >
             <x-filament::icon icon="heroicon-o-trash" class="fi-icon fi-size-sm" />
         </button>
@@ -43,7 +43,7 @@
         <span
             class="media-asset-action"
             style="opacity: 1; background: rgba(15, 23, 42, 0.82); cursor: default;"
-            title="الملف مستخدم حاليًا ولا يمكن حذفه"
+            title="ط·آ§ط¸â€‍ط¸â€¦ط¸â€‍ط¸ظ¾ ط¸â€¦ط·آ³ط·ع¾ط·آ®ط·آ¯ط¸â€¦ ط·آ­ط·آ§ط¸â€‍ط¸ظ¹ط¸â€¹ط·آ§ ط¸ث†ط¸â€‍ط·آ§ ط¸ظ¹ط¸â€¦ط¸ئ’ط¸â€  ط·آ­ط·آ°ط¸ظ¾ط¸â€،"
         >
             <x-filament::icon icon="heroicon-o-lock-closed" class="fi-icon fi-size-sm" />
         </span>
@@ -85,16 +85,16 @@
             <div class="media-asset-overlay">
                 <div class="media-asset-overlay-badges">
                     <span class="media-asset-badge">{{ strtoupper($asset->extension ?: '-') }}</span>
-                    <span class="media-asset-badge">{{ $typeLabels[$asset->type] ?? 'ملف' }}</span>
+                    <span class="media-asset-badge">{{ $typeLabels[$asset->type] ?? 'ط¸â€¦ط¸â€‍ط¸ظ¾' }}</span>
                 </div>
 
                 <h3 class="media-asset-overlay-title">{{ $asset->displayTitle() }}</h3>
 
                 <div class="media-asset-overlay-meta">
-                    <span>{{ $asset->folder?->name ?? 'بدون مجلد' }}</span>
-                    <span>الحجم: {{ $size }}</span>
-                    <span>الاستخدام: {{ $asset->usages_count ?? 0 }}</span>
-                    <span>{{ $asset->is_active ? 'نشط' : 'غير نشط' }}</span>
+                    <span>{{ $asset->folder?->name ?? 'ط·آ¨ط·آ¯ط¸ث†ط¸â€  ط¸â€¦ط·آ¬ط¸â€‍ط·آ¯' }}</span>
+                    <span>ط·آ§ط¸â€‍ط·آ­ط·آ¬ط¸â€¦: {{ $size }}</span>
+                    <span>ط·آ§ط¸â€‍ط·آ§ط·آ³ط·ع¾ط·آ®ط·آ¯ط·آ§ط¸â€¦: {{ $asset->usages_count ?? 0 }}</span>
+                    <span>{{ $asset->is_active ? 'ط¸â€ ط·آ´ط·آ·' : 'ط·ط›ط¸ظ¹ط·آ± ط¸â€ ط·آ´ط·آ·' }}</span>
                     <span>{{ ($isTrashView ?? false) ? $asset->deleted_at?->diffForHumans() : $asset->updated_at?->diffForHumans() }}</span>
                 </div>
             </div>

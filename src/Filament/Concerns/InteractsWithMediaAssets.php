@@ -1,11 +1,10 @@
 <?php
 
-namespace Ministry\FilamentMediaHub\Filament\Concerns;
+namespace Alhosam\FilamentMediaHub\Filament\Concerns;
 
-use Ministry\FilamentMediaHub\Models\MediaAsset;
-use Ministry\FilamentMediaHub\Models\MediaFolder;
-use Ministry\FilamentMediaHub\Services\MediaAssetService;
-use Ministry\FilamentMediaHub\Support\MediaHub;
+use Alhosam\FilamentMediaHub\Models\MediaAsset;
+use Alhosam\FilamentMediaHub\Services\MediaAssetService;
+use Alhosam\FilamentMediaHub\Support\MediaHub;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
 use Filament\Support\Enums\Width;
@@ -132,9 +131,9 @@ trait InteractsWithMediaAssets
     protected function mediaPickerAction(): Action
     {
         return Action::make('mediaPicker')
-            ->modalHeading(fn (): string => $this->activeMediaPickerLabel !== '' ? "اختيار {$this->activeMediaPickerLabel}" : 'اختيار من مكتبة الوسائط')
-            ->modalDescription('اختر أصلًا من مكتبة الوسائط أو ارفع ملفًا جديدًا، ثم حدّث بياناته من نفس النافذة قبل التأكيد.')
-            ->modalSubmitActionLabel('تأكيد الاختيار')
+            ->modalHeading(fn (): string => $this->activeMediaPickerLabel !== '' ? "ط§ط®طھظٹط§ط± {$this->activeMediaPickerLabel}" : 'ط§ط®طھظٹط§ط± ظ…ظ† ظ…ظƒطھط¨ط© ط§ظ„ظˆط³ط§ط¦ط·')
+            ->modalDescription('ط§ط®طھط± ط£طµظ„ظ‹ط§ ظ…ظ† ظ…ظƒطھط¨ط© ط§ظ„ظˆط³ط§ط¦ط· ط£ظˆ ط§ط±ظپط¹ ظ…ظ„ظپظ‹ط§ ط¬ط¯ظٹط¯ظ‹ط§طŒ ط«ظ… ط­ط¯ظ‘ط« ط¨ظٹط§ظ†ط§طھظ‡ ظ…ظ† ظ†ظپط³ ط§ظ„ظ†ط§ظپط°ط© ظ‚ط¨ظ„ ط§ظ„طھط£ظƒظٹط¯.')
+            ->modalSubmitActionLabel('طھط£ظƒظٹط¯ ط§ظ„ط§ط®طھظٹط§ط±')
             ->modalSubmitAction(false)
             ->modalCancelAction(false)
             ->modalWidth(Width::SevenExtraLarge)
@@ -176,14 +175,14 @@ trait InteractsWithMediaAssets
 
                 Notification::make()
                     ->success()
-                    ->title('تم تحديث اختيار الوسائط')
+                    ->title('طھظ… طھط­ط¯ظٹط« ط§ط®طھظٹط§ط± ط§ظ„ظˆط³ط§ط¦ط·')
                     ->send();
             });
     }
 
     public function openMediaPicker(
         string $field,
-        string $label = 'الوسائط',
+        string $label = 'ط§ظ„ظˆط³ط§ط¦ط·',
         bool $multiple = false,
         string $types = 'image',
     ): void {
@@ -290,7 +289,7 @@ trait InteractsWithMediaAssets
 
         Notification::make()
             ->success()
-            ->title('تم حفظ بيانات الملف')
+            ->title('طھظ… ط­ظپط¸ ط¨ظٹط§ظ†ط§طھ ط§ظ„ظ…ظ„ظپ')
             ->send();
     }
 
@@ -350,8 +349,8 @@ trait InteractsWithMediaAssets
         if ($createdCount > 0) {
             Notification::make()
                 ->success()
-                ->title($createdCount === 1 ? 'تم رفع ملف جديد إلى المكتبة' : "تم رفع {$createdCount} ملفات إلى المكتبة")
-                ->body('يمكنك الآن تعديل بيانات الملف المحدد من اللوحة الجانبية قبل تأكيد الاختيار.')
+                ->title($createdCount === 1 ? 'طھظ… ط±ظپط¹ ظ…ظ„ظپ ط¬ط¯ظٹط¯ ط¥ظ„ظ‰ ط§ظ„ظ…ظƒطھط¨ط©' : "طھظ… ط±ظپط¹ {$createdCount} ظ…ظ„ظپط§طھ ط¥ظ„ظ‰ ط§ظ„ظ…ظƒطھط¨ط©")
+                ->body('ظٹظ…ظƒظ†ظƒ ط§ظ„ط¢ظ† طھط¹ط¯ظٹظ„ ط¨ظٹط§ظ†ط§طھ ط§ظ„ظ…ظ„ظپ ط§ظ„ظ…ط­ط¯ط¯ ظ…ظ† ط§ظ„ظ„ظˆط­ط© ط§ظ„ط¬ط§ظ†ط¨ظٹط© ظ‚ط¨ظ„ طھط£ظƒظٹط¯ ط§ظ„ط§ط®طھظٹط§ط±.')
                 ->send();
 
             return;
@@ -359,8 +358,8 @@ trait InteractsWithMediaAssets
 
         Notification::make()
             ->danger()
-            ->title('تعذر إضافة الملفات المرفوعة')
-            ->body('نوع الملفات المرفوعة لا يطابق نوع الوسائط المطلوب لهذا الحقل.')
+            ->title('طھط¹ط°ط± ط¥ط¶ط§ظپط© ط§ظ„ظ…ظ„ظپط§طھ ط§ظ„ظ…ط±ظپظˆط¹ط©')
+            ->body('ظ†ظˆط¹ ط§ظ„ظ…ظ„ظپط§طھ ط§ظ„ظ…ط±ظپظˆط¹ط© ظ„ط§ ظٹط·ط§ط¨ظ‚ ظ†ظˆط¹ ط§ظ„ظˆط³ط§ط¦ط· ط§ظ„ظ…ط·ظ„ظˆط¨ ظ„ظ‡ط°ط§ ط§ظ„ط­ظ‚ظ„.')
             ->send();
     }
 
@@ -402,7 +401,7 @@ trait InteractsWithMediaAssets
      */
     public function getMediaPickerFolders(): array
     {
-        return ['' => 'كل المجلدات'] + $this->mediaFolderModel()::query()
+        return ['' => 'ظƒظ„ ط§ظ„ظ…ط¬ظ„ط¯ط§طھ'] + $this->mediaFolderModel()::query()
             ->orderBy('name')
             ->pluck('name', 'id')
             ->all();
@@ -534,5 +533,3 @@ trait InteractsWithMediaAssets
         return MediaHub::mediaFolderModel();
     }
 }
-
-

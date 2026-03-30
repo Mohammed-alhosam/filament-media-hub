@@ -1,23 +1,22 @@
 <?php
 
-namespace Ministry\FilamentMediaHub\Services;
+namespace Alhosam\FilamentMediaHub\Services;
 
+use Alhosam\FilamentMediaHub\Contracts\MediaAssetRepositoryInterface;
+use Alhosam\FilamentMediaHub\Models\MediaAsset;
+use Alhosam\FilamentMediaHub\Support\MediaHub;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
-use Ministry\FilamentMediaHub\Contracts\MediaAssetRepositoryInterface;
-use Ministry\FilamentMediaHub\Models\MediaAsset;
-use Ministry\FilamentMediaHub\Support\MediaHub;
 
 class MediaAssetService
 {
     public function __construct(
         protected MediaAssetRepositoryInterface $assets,
-    ) {
-    }
+    ) {}
 
     public function createFromUploadedFile(UploadedFile $file, array $attributes = []): MediaAsset
     {
@@ -158,7 +157,3 @@ class MediaAssetService
         return $slug;
     }
 }
-
-
-
-

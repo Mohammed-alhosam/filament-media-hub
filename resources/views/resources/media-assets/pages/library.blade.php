@@ -588,35 +588,35 @@
                 <div>
                     <h2 class="media-panel-title">
                         @if ($isTrashView)
-                            سلة المحذوفات
+                            ط·آ³ط¸â€‍ط·آ© ط·آ§ط¸â€‍ط¸â€¦ط·آ­ط·آ°ط¸ث†ط¸ظ¾ط·آ§ط·ع¾
                         @elseif ($activeFolderId === -1)
-                            غير مصنف
+                            ط·ط›ط¸ظ¹ط·آ± ط¸â€¦ط·آµط¸â€ ط¸ظ¾
                         @elseif ($activeFolder)
                             {{ $activeFolder->name }}
                         @else
-                            مكتبة الوسائط
+                            ط¸â€¦ط¸ئ’ط·ع¾ط·آ¨ط·آ© ط·آ§ط¸â€‍ط¸ث†ط·آ³ط·آ§ط·آ¦ط·آ·
                         @endif
                     </h2>
                     <p class="media-panel-subtitle">
                         @if ($isTrashView)
-                            يعرض العناصر المحذوفة مع إمكانية الاستعادة دون حذف نهائي.
+                            ط¸ظ¹ط·آ¹ط·آ±ط·آ¶ ط·آ§ط¸â€‍ط·آ¹ط¸â€ ط·آ§ط·آµط·آ± ط·آ§ط¸â€‍ط¸â€¦ط·آ­ط·آ°ط¸ث†ط¸ظ¾ط·آ© ط¸â€¦ط·آ¹ ط·آ¥ط¸â€¦ط¸ئ’ط·آ§ط¸â€ ط¸ظ¹ط·آ© ط·آ§ط¸â€‍ط·آ§ط·آ³ط·ع¾ط·آ¹ط·آ§ط·آ¯ط·آ© ط·آ¯ط¸ث†ط¸â€  ط·آ­ط·آ°ط¸ظ¾ ط¸â€ ط¸â€،ط·آ§ط·آ¦ط¸ظ¹.
                         @else
-                            يعرض المحتوى المجلدات أولًا ثم الملفات داخل المستوى الحالي.
+                            ط¸ظ¹ط·آ¹ط·آ±ط·آ¶ ط·آ§ط¸â€‍ط¸â€¦ط·آ­ط·ع¾ط¸ث†ط¸â€° ط·آ§ط¸â€‍ط¸â€¦ط·آ¬ط¸â€‍ط·آ¯ط·آ§ط·ع¾ ط·آ£ط¸ث†ط¸â€‍ط¸â€¹ط·آ§ ط·آ«ط¸â€¦ ط·آ§ط¸â€‍ط¸â€¦ط¸â€‍ط¸ظ¾ط·آ§ط·ع¾ ط·آ¯ط·آ§ط·آ®ط¸â€‍ ط·آ§ط¸â€‍ط¸â€¦ط·آ³ط·ع¾ط¸ث†ط¸â€° ط·آ§ط¸â€‍ط·آ­ط·آ§ط¸â€‍ط¸ظ¹.
                         @endif
                     </p>
                 </div>
 
                 <div class="media-summary-pills">
                     @if ($isTrashView)
-                        <span class="media-summary-pill">ملفات محذوفة {{ $allAssetsCount }}</span>
-                        <span class="media-summary-pill">مجلدات محذوفة {{ $uncategorizedAssetsCount }}</span>
+                        <span class="media-summary-pill">ط¸â€¦ط¸â€‍ط¸ظ¾ط·آ§ط·ع¾ ط¸â€¦ط·آ­ط·آ°ط¸ث†ط¸ظ¾ط·آ© {{ $allAssetsCount }}</span>
+                        <span class="media-summary-pill">ط¸â€¦ط·آ¬ط¸â€‍ط·آ¯ط·آ§ط·ع¾ ط¸â€¦ط·آ­ط·آ°ط¸ث†ط¸ظ¾ط·آ© {{ $uncategorizedAssetsCount }}</span>
                     @else
-                        <span class="media-summary-pill">كل الملفات {{ $allAssetsCount }}</span>
-                        <span class="media-summary-pill">غير مصنف {{ $uncategorizedAssetsCount }}</span>
+                        <span class="media-summary-pill">ط¸ئ’ط¸â€‍ ط·آ§ط¸â€‍ط¸â€¦ط¸â€‍ط¸ظ¾ط·آ§ط·ع¾ {{ $allAssetsCount }}</span>
+                        <span class="media-summary-pill">ط·ط›ط¸ظ¹ط·آ± ط¸â€¦ط·آµط¸â€ ط¸ظ¾ {{ $uncategorizedAssetsCount }}</span>
                     @endif
 
                     @if (! $isTrashView && $selectedAssetsCount)
-                        <span class="media-summary-pill">محدد {{ $selectedAssetsCount }}</span>
+                        <span class="media-summary-pill">ط¸â€¦ط·آ­ط·آ¯ط·آ¯ {{ $selectedAssetsCount }}</span>
                     @endif
                 </div>
             </div>
@@ -642,12 +642,12 @@
                     @endif
 
                     <label class="media-field-group">
-                        <span class="media-field-label">بحث</span>
-                        <input id="q" name="q" type="search" value="{{ $search }}" placeholder="بحث في الملفات والمجلدات" class="media-input">
+                        <span class="media-field-label">ط·آ¨ط·آ­ط·آ«</span>
+                        <input id="q" name="q" type="search" value="{{ $search }}" placeholder="ط·آ¨ط·آ­ط·آ« ط¸ظ¾ط¸ظ¹ ط·آ§ط¸â€‍ط¸â€¦ط¸â€‍ط¸ظ¾ط·آ§ط·ع¾ ط¸ث†ط·آ§ط¸â€‍ط¸â€¦ط·آ¬ط¸â€‍ط·آ¯ط·آ§ط·ع¾" class="media-input">
                     </label>
 
                     <label class="media-field-group">
-                        <span class="media-field-label">النوع</span>
+                        <span class="media-field-label">ط·آ§ط¸â€‍ط¸â€ ط¸ث†ط·آ¹</span>
                         <select id="type" name="type" class="media-select">
                             @foreach ($typeOptions as $value => $label)
                                 <option value="{{ $value }}" @selected(($selectedType ?? '') === $value)>{{ $label }}</option>
@@ -656,7 +656,7 @@
                     </label>
 
                     <label class="media-field-group">
-                        <span class="media-field-label">الفرز</span>
+                        <span class="media-field-label">ط·آ§ط¸â€‍ط¸ظ¾ط·آ±ط·آ²</span>
                         <select id="sort" name="sort" class="media-select">
                             @foreach ($sortOptions as $value => $label)
                                 <option value="{{ $value }}" @selected($selectedSort === $value)>{{ $label }}</option>
@@ -665,26 +665,26 @@
                     </label>
 
                     <label class="media-field-group">
-                        <span class="media-field-label">من تاريخ</span>
+                        <span class="media-field-label">ط¸â€¦ط¸â€  ط·ع¾ط·آ§ط·آ±ط¸ظ¹ط·آ®</span>
                         <input type="date" name="date_from" value="{{ $dateFrom }}" class="media-input">
                     </label>
 
                     <label class="media-field-group">
-                        <span class="media-field-label">إلى تاريخ</span>
+                        <span class="media-field-label">ط·آ¥ط¸â€‍ط¸â€° ط·ع¾ط·آ§ط·آ±ط¸ظ¹ط·آ®</span>
                         <input type="date" name="date_to" value="{{ $dateTo }}" class="media-input">
                     </label>
 
                     <label class="media-field-group">
-                        <span class="media-field-label">عدد العناصر</span>
+                        <span class="media-field-label">ط·آ¹ط·آ¯ط·آ¯ ط·آ§ط¸â€‍ط·آ¹ط¸â€ ط·آ§ط·آµط·آ±</span>
                         <select id="perPage" name="perPage" class="media-select">
                             @foreach ([24, 48, 96] as $option)
-                                <option value="{{ $option }}" @selected($perPage === $option)>{{ $option }} / صفحة</option>
+                                <option value="{{ $option }}" @selected($perPage === $option)>{{ $option }} / ط·آµط¸ظ¾ط·آ­ط·آ©</option>
                             @endforeach
                         </select>
                     </label>
 
                     <div class="media-toolbar-actions">
-                        <button type="submit" class="media-btn media-btn-primary">تطبيق</button>
+                        <button type="submit" class="media-btn media-btn-primary">ط·ع¾ط·آ·ط·آ¨ط¸ظ¹ط¸â€ڑ</button>
 
                         @if ($search || $selectedType || $selectedSort !== 'date_desc' || $dateFrom || $dateTo || $activeFolderId !== null || $isTrashView)
                             <a
@@ -700,7 +700,7 @@
                                 ]) }}"
                                 class="media-btn media-btn-secondary"
                             >
-                                تصفير
+                                ط·ع¾ط·آµط¸ظ¾ط¸ظ¹ط·آ±
                             </a>
                         @endif
                     </div>
@@ -714,21 +714,21 @@
                                 class="media-btn media-btn-secondary"
                                 wire:click='selectAllVisibleAssets(@json($visibleAssetIds))'
                             >
-                                تحديد كل الملفات الظاهرة
+                                ط·ع¾ط·آ­ط·آ¯ط¸ظ¹ط·آ¯ ط¸ئ’ط¸â€‍ ط·آ§ط¸â€‍ط¸â€¦ط¸â€‍ط¸ظ¾ط·آ§ط·ع¾ ط·آ§ط¸â€‍ط·آ¸ط·آ§ط¸â€،ط·آ±ط·آ©
                             </button>
                         @endif
 
                         <button type="button" class="media-btn media-btn-secondary" wire:click="clearSelection">
-                            إلغاء التحديد
+                            ط·آ¥ط¸â€‍ط·ط›ط·آ§ط·طŒ ط·آ§ط¸â€‍ط·ع¾ط·آ­ط·آ¯ط¸ظ¹ط·آ¯
                         </button>
 
                         <button
                             type="button"
                             class="media-btn media-btn-danger"
                             wire:click="deleteSelectedAssets"
-                            wire:confirm="هل تريد نقل الملفات المحددة إلى سلة المحذوفات؟"
+                            wire:confirm="ط¸â€،ط¸â€‍ ط·ع¾ط·آ±ط¸ظ¹ط·آ¯ ط¸â€ ط¸â€ڑط¸â€‍ ط·آ§ط¸â€‍ط¸â€¦ط¸â€‍ط¸ظ¾ط·آ§ط·ع¾ ط·آ§ط¸â€‍ط¸â€¦ط·آ­ط·آ¯ط·آ¯ط·آ© ط·آ¥ط¸â€‍ط¸â€° ط·آ³ط¸â€‍ط·آ© ط·آ§ط¸â€‍ط¸â€¦ط·آ­ط·آ°ط¸ث†ط¸ظ¾ط·آ§ط·ع¾ط·ع؛"
                         >
-                            حذف المحدد
+                            ط·آ­ط·آ°ط¸ظ¾ ط·آ§ط¸â€‍ط¸â€¦ط·آ­ط·آ¯ط·آ¯
                         </button>
                     </div>
                 @endif
@@ -764,7 +764,7 @@
 
                         <div class="media-pagination">
                             <div class="media-pagination-summary">
-                                عرض {{ $assets->firstItem() ?? 0 }} إلى {{ $assets->lastItem() ?? 0 }} من {{ $assets->total() }} عنصر
+                                ط·آ¹ط·آ±ط·آ¶ {{ $assets->firstItem() ?? 0 }} ط·آ¥ط¸â€‍ط¸â€° {{ $assets->lastItem() ?? 0 }} ط¸â€¦ط¸â€  {{ $assets->total() }} ط·آ¹ط¸â€ ط·آµط·آ±
                             </div>
 
                             <div class="media-pagination-links">
@@ -772,7 +772,7 @@
                                     href="{{ $this->getLibraryUrl(['mediaPage' => $currentPage - 1]) }}"
                                     class="media-page-link {{ $assets->onFirstPage() ? 'is-disabled' : '' }}"
                                 >
-                                    السابق
+                                    ط·آ§ط¸â€‍ط·آ³ط·آ§ط·آ¨ط¸â€ڑ
                                 </a>
 
                                 @for ($page = $startPage; $page <= $endPage; $page++)
@@ -788,7 +788,7 @@
                                     href="{{ $this->getLibraryUrl(['mediaPage' => $currentPage + 1]) }}"
                                     class="media-page-link {{ $assets->hasMorePages() ? '' : 'is-disabled' }}"
                                 >
-                                    التالي
+                                    ط·آ§ط¸â€‍ط·ع¾ط·آ§ط¸â€‍ط¸ظ¹
                                 </a>
                             </div>
                         </div>
@@ -798,9 +798,9 @@
                 <div class="media-library-empty">
                     <p>
                         @if ($isTrashView)
-                            لا توجد عناصر داخل سلة المحذوفات حاليًا.
+                            ط¸â€‍ط·آ§ ط·ع¾ط¸ث†ط·آ¬ط·آ¯ ط·آ¹ط¸â€ ط·آ§ط·آµط·آ± ط·آ¯ط·آ§ط·آ®ط¸â€‍ ط·آ³ط¸â€‍ط·آ© ط·آ§ط¸â€‍ط¸â€¦ط·آ­ط·آ°ط¸ث†ط¸ظ¾ط·آ§ط·ع¾ ط·آ­ط·آ§ط¸â€‍ط¸ظ¹ط¸â€¹ط·آ§.
                         @else
-                            لا توجد عناصر مطابقة ضمن هذا العرض.
+                            ط¸â€‍ط·آ§ ط·ع¾ط¸ث†ط·آ¬ط·آ¯ ط·آ¹ط¸â€ ط·آ§ط·آµط·آ± ط¸â€¦ط·آ·ط·آ§ط·آ¨ط¸â€ڑط·آ© ط·آ¶ط¸â€¦ط¸â€  ط¸â€،ط·آ°ط·آ§ ط·آ§ط¸â€‍ط·آ¹ط·آ±ط·آ¶.
                         @endif
                     </p>
                 </div>

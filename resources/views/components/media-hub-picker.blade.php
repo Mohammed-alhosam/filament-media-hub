@@ -1,6 +1,6 @@
 @php
-    use Ministry\FilamentMediaHub\Models\MediaAsset;
-    use Ministry\FilamentMediaHub\Support\MediaHub;
+    use Alhosam\FilamentMediaHub\Models\MediaAsset;
+    use Alhosam\FilamentMediaHub\Support\MediaHub;
 
     $fieldWrapperView = $getFieldWrapperView();
     $mediaAssetModel = MediaHub::mediaAssetModel();
@@ -51,15 +51,15 @@
     <div class="media-hub-picker-preview">
         <div class="media-hub-picker-preview__header">
             <div>
-                <h3 class="media-hub-picker-preview__title">المكتبة المركزية</h3>
+                <h3 class="media-hub-picker-preview__title">ط·آ§ط¸â€‍ط¸â€¦ط¸ئ’ط·ع¾ط·آ¨ط·آ© ط·آ§ط¸â€‍ط¸â€¦ط·آ±ط¸ئ’ط·آ²ط¸ظ¹ط·آ©</h3>
                 <p class="media-hub-picker-preview__description">
                     {{ $getPickerLabel() }}:
                     @if ($assets->isNotEmpty())
-                        تم اختيار {{ $assets->count() }} {{ $isMultiplePicker() ? 'عناصر' : 'عنصر' }} من المكتبة.
+                        ط·ع¾ط¸â€¦ ط·آ§ط·آ®ط·ع¾ط¸ظ¹ط·آ§ط·آ± {{ $assets->count() }} {{ $isMultiplePicker() ? 'ط·آ¹ط¸â€ ط·آ§ط·آµط·آ±' : 'ط·آ¹ط¸â€ ط·آµط·آ±' }} ط¸â€¦ط¸â€  ط·آ§ط¸â€‍ط¸â€¦ط¸ئ’ط·ع¾ط·آ¨ط·آ©.
                     @elseif ($pendingUploads > 0)
-                        يوجد {{ $pendingUploads }} ملف قيد الإضافة وسيضاف إلى المكتبة عند الحفظ.
+                        ط¸ظ¹ط¸ث†ط·آ¬ط·آ¯ {{ $pendingUploads }} ط¸â€¦ط¸â€‍ط¸ظ¾ ط¸â€ڑط¸ظ¹ط·آ¯ ط·آ§ط¸â€‍ط·آ¥ط·آ¶ط·آ§ط¸ظ¾ط·آ© ط¸ث†ط·آ³ط¸ظ¹ط·آ¶ط·آ§ط¸ظ¾ ط·آ¥ط¸â€‍ط¸â€° ط·آ§ط¸â€‍ط¸â€¦ط¸ئ’ط·ع¾ط·آ¨ط·آ© ط·آ¹ط¸â€ ط·آ¯ ط·آ§ط¸â€‍ط·آ­ط¸ظ¾ط·آ¸.
                     @else
-                        لم يتم اختيار عناصر من المكتبة بعد.
+                        ط¸â€‍ط¸â€¦ ط¸ظ¹ط·ع¾ط¸â€¦ ط·آ§ط·آ®ط·ع¾ط¸ظ¹ط·آ§ط·آ± ط·آ¹ط¸â€ ط·آ§ط·آµط·آ± ط¸â€¦ط¸â€  ط·آ§ط¸â€‍ط¸â€¦ط¸ئ’ط·ع¾ط·آ¨ط·آ© ط·آ¨ط·آ¹ط·آ¯.
                     @endif
                 </p>
             </div>
@@ -70,7 +70,7 @@
                     wire:click="openMediaPicker('{{ $getName() }}', '{{ $getPickerLabel() }}', {{ $isMultiplePicker() ? 'true' : 'false' }}, '{{ $typesString }}')"
                     class="media-hub-picker-preview__button is-primary"
                 >
-                    اختيار من المكتبة
+                    ط·آ§ط·آ®ط·ع¾ط¸ظ¹ط·آ§ط·آ± ط¸â€¦ط¸â€  ط·آ§ط¸â€‍ط¸â€¦ط¸ئ’ط·ع¾ط·آ¨ط·آ©
                 </button>
 
                 @if ($assets->isNotEmpty())
@@ -79,7 +79,7 @@
                         wire:click="$set('{{ $getStatePath() }}', {{ $isMultiplePicker() ? '[]' : 'null' }})"
                         class="media-hub-picker-preview__button"
                     >
-                        مسح الاختيار
+                        ط¸â€¦ط·آ³ط·آ­ ط·آ§ط¸â€‍ط·آ§ط·آ®ط·ع¾ط¸ظ¹ط·آ§ط·آ±
                     </button>
                 @endif
             </div>
@@ -109,7 +109,7 @@
                             <span class="media-hub-picker-preview__name">{{ $asset->displayTitle('ar') }}</span>
                             <span class="media-hub-picker-preview__meta">
                                 <span class="media-hub-picker-preview__badge">{{ strtoupper((string) $asset->extension) }}</span>
-                                <span class="media-hub-picker-preview__badge">{{ match ($asset->type) { 'image' => 'صورة', 'video' => 'فيديو', default => 'مستند' } }}</span>
+                                <span class="media-hub-picker-preview__badge">{{ match ($asset->type) { 'image' => 'ط·آµط¸ث†ط·آ±ط·آ©', 'video' => 'ط¸ظ¾ط¸ظ¹ط·آ¯ط¸ظ¹ط¸ث†', default => 'ط¸â€¦ط·آ³ط·ع¾ط¸â€ ط·آ¯' } }}</span>
                                 <span class="media-hub-picker-preview__badge">{{ $formatBytes((int) $asset->size) }}</span>
                             </span>
                         </span>
@@ -119,3 +119,4 @@
         @endif
     </div>
 </x-dynamic-component>
+

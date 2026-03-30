@@ -1,10 +1,10 @@
 <?php
 
-namespace Ministry\FilamentMediaHub\Filament\Resources\MediaAssets\Pages;
+namespace Alhosam\FilamentMediaHub\Filament\Resources\MediaAssets\Pages;
 
-use Ministry\FilamentMediaHub\Filament\Resources\MediaAssets\MediaAssetResource;
-use Ministry\FilamentMediaHub\Models\MediaAsset;
-use Ministry\FilamentMediaHub\Services\MediaAssetService;
+use Alhosam\FilamentMediaHub\Filament\Resources\MediaAssets\MediaAssetResource;
+use Alhosam\FilamentMediaHub\Models\MediaAsset;
+use Alhosam\FilamentMediaHub\Services\MediaAssetService;
 use Filament\Resources\Pages\CreateRecord;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\UploadedFile;
@@ -55,7 +55,7 @@ class CreateMediaAsset extends CreateRecord
         $uploadItems = is_array($data['upload_items'] ?? null) ? array_values($data['upload_items']) : [];
 
         if ($files === []) {
-            throw new \RuntimeException('يجب اختيار ملف وسائط واحد على الأقل قبل الحفظ.');
+            throw new \RuntimeException('ظٹط¬ط¨ ط§ط®طھظٹط§ط± ظ…ظ„ظپ ظˆط³ط§ط¦ط· ظˆط§ط­ط¯ ط¹ظ„ظ‰ ط§ظ„ط£ظ‚ظ„ ظ‚ط¨ظ„ ط§ظ„ط­ظپط¸.');
         }
 
         unset($data['asset_files'], $data['active_upload_index']);
@@ -84,10 +84,10 @@ class CreateMediaAsset extends CreateRecord
     protected function getCreatedNotificationTitle(): ?string
     {
         if ($this->createdAssetsCount > 1) {
-            return "تمت إضافة {$this->createdAssetsCount} ملفات إلى مكتبة الوسائط بنجاح.";
+            return "طھظ…طھ ط¥ط¶ط§ظپط© {$this->createdAssetsCount} ظ…ظ„ظپط§طھ ط¥ظ„ظ‰ ظ…ظƒطھط¨ط© ط§ظ„ظˆط³ط§ط¦ط· ط¨ظ†ط¬ط§ط­.";
         }
 
-        return 'تمت إضافة ملف الوسائط بنجاح.';
+        return 'طھظ…طھ ط¥ط¶ط§ظپط© ظ…ظ„ظپ ط§ظ„ظˆط³ط§ط¦ط· ط¨ظ†ط¬ط§ط­.';
     }
 
     protected function storeCurrentUploadItemDraft(): void
@@ -127,7 +127,6 @@ class CreateMediaAsset extends CreateRecord
     }
 
     /**
-     * @param  mixed  $state
      * @return array<int, UploadedFile|TemporaryUploadedFile>
      */
     protected function normalizeUploadedFiles(mixed $state): array
@@ -146,9 +145,3 @@ class CreateMediaAsset extends CreateRecord
         ));
     }
 }
-
-
-
-
-
-

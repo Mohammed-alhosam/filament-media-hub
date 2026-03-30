@@ -1,9 +1,9 @@
 <?php
 
-namespace Ministry\FilamentMediaHub\Filament\Support;
+namespace Alhosam\FilamentMediaHub\Filament\Support;
 
-use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Grid;
 
 class ResourceForm
@@ -16,7 +16,7 @@ class ResourceForm
             ->schema([
                 self::translationField(
                     name: "{$name}.ar",
-                    label: "{$label} (العربية)",
+                    label: "{$label} (ط§ظ„ط¹ط±ط¨ظٹط©)",
                     required: $required,
                     longText: $isLongText,
                 ),

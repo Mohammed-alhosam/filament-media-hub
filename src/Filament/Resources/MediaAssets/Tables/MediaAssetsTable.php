@@ -1,6 +1,6 @@
 <?php
 
-namespace Ministry\FilamentMediaHub\Filament\Resources\MediaAssets\Tables;
+namespace Alhosam\FilamentMediaHub\Filament\Resources\MediaAssets\Tables;
 
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
@@ -18,7 +18,7 @@ class MediaAssetsTable
         return $table
             ->columns([
                 TextColumn::make('title')
-                    ->label('العنوان')
+                    ->label('ط§ظ„ط¹ظ†ظˆط§ظ†')
                     ->hidden()
                     ->searchable([
                         'title->ar',
@@ -28,7 +28,7 @@ class MediaAssetsTable
                         'extension',
                     ]),
                 TextColumn::make('folder.name')
-                    ->label('المجلد')
+                    ->label('ط§ظ„ظ…ط¬ظ„ط¯')
                     ->hidden()
                     ->searchable(
                         query: fn (Builder $query, string $search): Builder => $query->whereHas(
@@ -49,20 +49,20 @@ class MediaAssetsTable
             ->defaultSort('updated_at', 'desc')
             ->filters([
                 SelectFilter::make('type')
-                    ->label('نوع الأصل')
+                    ->label('ظ†ظˆط¹ ط§ظ„ط£طµظ„')
                     ->options([
-                        'image' => 'صورة',
-                        'video' => 'فيديو',
-                        'document' => 'مستند',
+                        'image' => 'طµظˆط±ط©',
+                        'video' => 'ظپظٹط¯ظٹظˆ',
+                        'document' => 'ظ…ط³طھظ†ط¯',
                     ]),
                 SelectFilter::make('folder_id')
-                    ->label('المجلد')
+                    ->label('ط§ظ„ظ…ط¬ظ„ط¯')
                     ->relationship('folder', 'name'),
                 SelectFilter::make('visibility')
-                    ->label('الظهور')
+                    ->label('ط§ظ„ط¸ظ‡ظˆط±')
                     ->options([
-                        'public' => 'عام',
-                        'private' => 'خاص',
+                        'public' => 'ط¹ط§ظ…',
+                        'private' => 'ط®ط§طµ',
                     ]),
             ])
             ->recordActions([
@@ -73,8 +73,8 @@ class MediaAssetsTable
                     DeleteBulkAction::make(),
                 ]),
             ])
-            ->emptyStateHeading('لا توجد ملفات في مكتبة الوسائط حتى الآن')
-            ->emptyStateDescription('ابدأ برفع ملفات جديدة أو أنشئ مجلدات لتنظيم المكتبة بشكل أفضل.')
+            ->emptyStateHeading('ظ„ط§ طھظˆط¬ط¯ ظ…ظ„ظپط§طھ ظپظٹ ظ…ظƒطھط¨ط© ط§ظ„ظˆط³ط§ط¦ط· ط­طھظ‰ ط§ظ„ط¢ظ†')
+            ->emptyStateDescription('ط§ط¨ط¯ط£ ط¨ط±ظپط¹ ظ…ظ„ظپط§طھ ط¬ط¯ظٹط¯ط© ط£ظˆ ط£ظ†ط´ط¦ ظ…ط¬ظ„ط¯ط§طھ ظ„طھظ†ط¸ظٹظ… ط§ظ„ظ…ظƒطھط¨ط© ط¨ط´ظƒظ„ ط£ظپط¶ظ„.')
             ->paginated([24, 48, 96]);
     }
 
@@ -93,7 +93,7 @@ class MediaAssetsTable
 
         foreach ($units as $unit) {
             if ($size < 1024 || $unit === 'TB') {
-                return number_format($size, 1) . ' ' . $unit;
+                return number_format($size, 1).' '.$unit;
             }
 
             $size /= 1024;
@@ -102,8 +102,3 @@ class MediaAssetsTable
         return "{$bytes} B";
     }
 }
-
-
-
-
-

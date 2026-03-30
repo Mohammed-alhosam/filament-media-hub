@@ -1,13 +1,13 @@
 <?php
 
-namespace Ministry\FilamentMediaHub\Concerns;
+namespace Alhosam\FilamentMediaHub\Concerns;
 
 use Spatie\Image\Enums\Fit;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\MediaLibrary\MediaCollections\MediaCollection;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
-trait HasMinistryMedia
+trait HasManagedMedia
 {
     use InteractsWithMedia;
 
@@ -87,7 +87,3 @@ trait HasMinistryMedia
         ];
     }
 }
-
-
-
-

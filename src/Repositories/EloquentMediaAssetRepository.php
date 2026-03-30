@@ -1,10 +1,10 @@
 <?php
 
-namespace Ministry\FilamentMediaHub\Repositories;
+namespace Alhosam\FilamentMediaHub\Repositories;
 
-use Ministry\FilamentMediaHub\Contracts\MediaAssetRepositoryInterface;
-use Ministry\FilamentMediaHub\Models\MediaAsset;
-use Ministry\FilamentMediaHub\Support\MediaHub;
+use Alhosam\FilamentMediaHub\Contracts\MediaAssetRepositoryInterface;
+use Alhosam\FilamentMediaHub\Models\MediaAsset;
+use Alhosam\FilamentMediaHub\Support\MediaHub;
 
 class EloquentMediaAssetRepository implements MediaAssetRepositoryInterface
 {
@@ -33,7 +33,3 @@ class EloquentMediaAssetRepository implements MediaAssetRepositoryInterface
             ->first();
     }
 }
-
-
-
-

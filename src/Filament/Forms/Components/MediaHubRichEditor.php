@@ -1,11 +1,11 @@
 <?php
 
-namespace Ministry\FilamentMediaHub\Filament\Forms\Components;
+namespace Alhosam\FilamentMediaHub\Filament\Forms\Components;
 
+use Alhosam\FilamentMediaHub\Filament\Forms\Components\Actions\InsertMediaAssetImageAction;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\RichEditor\RichEditorTool;
 use Filament\Support\Icons\Heroicon;
-use Ministry\FilamentMediaHub\Filament\Forms\Components\Actions\InsertMediaAssetImageAction;
 
 class MediaHubRichEditor extends RichEditor
 {
@@ -21,7 +21,7 @@ class MediaHubRichEditor extends RichEditor
 
         $this->tools([
             RichEditorTool::make('mediaAssetImage')
-                ->label('صورة من المكتبة')
+                ->label('طµظˆط±ط© ظ…ظ† ط§ظ„ظ…ظƒطھط¨ط©')
                 ->action(arguments: '{ alt: $getEditor().getAttributes(\'image\')?.alt, id: $getEditor().getAttributes(\'image\')?.id, src: $getEditor().getAttributes(\'image\')?.src }')
                 ->activeKey('image')
                 ->icon(Heroicon::Photo)

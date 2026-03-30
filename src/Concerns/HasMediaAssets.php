@@ -1,9 +1,9 @@
 <?php
 
-namespace Ministry\FilamentMediaHub\Concerns;
+namespace Alhosam\FilamentMediaHub\Concerns;
 
-use Ministry\FilamentMediaHub\Models\MediaAsset;
-use Ministry\FilamentMediaHub\Support\MediaHub;
+use Alhosam\FilamentMediaHub\Models\MediaAsset;
+use Alhosam\FilamentMediaHub\Support\MediaHub;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Collection;
 
@@ -32,7 +32,3 @@ trait HasMediaAssets
         return $this->getMediaAssetsForContext($context)->first();
     }
 }
-
-
-
-

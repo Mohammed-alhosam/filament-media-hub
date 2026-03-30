@@ -1,9 +1,9 @@
 <?php
 
-namespace Ministry\FilamentMediaHub\Filament\Resources\MediaAssets\Pages;
+namespace Alhosam\FilamentMediaHub\Filament\Resources\MediaAssets\Pages;
 
-use Ministry\FilamentMediaHub\Filament\Resources\MediaAssets\MediaAssetResource;
-use Ministry\FilamentMediaHub\Models\MediaAsset;
+use Alhosam\FilamentMediaHub\Filament\Resources\MediaAssets\MediaAssetResource;
+use Alhosam\FilamentMediaHub\Models\MediaAsset;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Http\UploadedFile;
@@ -46,9 +46,3 @@ class EditMediaAsset extends EditRecord
         ];
     }
 }
-
-
-
-
-
-

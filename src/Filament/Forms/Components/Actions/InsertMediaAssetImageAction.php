@@ -1,7 +1,9 @@
 <?php
 
-namespace Ministry\FilamentMediaHub\Filament\Forms\Components\Actions;
+namespace Alhosam\FilamentMediaHub\Filament\Forms\Components\Actions;
 
+use Alhosam\FilamentMediaHub\Models\MediaAsset;
+use Alhosam\FilamentMediaHub\Support\MediaHub;
 use Filament\Actions\Action;
 use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\RichEditor;
@@ -11,17 +13,15 @@ use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Support\Enums\Width;
 use Illuminate\Support\Collection;
-use Ministry\FilamentMediaHub\Models\MediaAsset;
-use Ministry\FilamentMediaHub\Support\MediaHub;
 
 class InsertMediaAssetImageAction
 {
     public static function make(): Action
     {
         return Action::make('mediaAssetImage')
-            ->label('إدراج صورة من المكتبة')
-            ->modalHeading('إدراج صورة')
-            ->modalSubmitActionLabel('إدراج الصور')
+            ->label('ط¥ط¯ط±ط§ط¬ طµظˆط±ط© ظ…ظ† ط§ظ„ظ…ظƒطھط¨ط©')
+            ->modalHeading('ط¥ط¯ط±ط§ط¬ طµظˆط±ط©')
+            ->modalSubmitActionLabel('ط¥ط¯ط±ط§ط¬ ط§ظ„طµظˆط±')
             ->modalWidth(Width::FourExtraLarge)
             ->fillForm(fn (array $arguments): array => [
                 'alt' => $arguments['alt'] ?? null,
@@ -31,16 +31,16 @@ class InsertMediaAssetImageAction
             ])
             ->schema([
                 TextInput::make('search')
-                    ->label('بحث')
-                    ->placeholder('ابحث في مكتبة الصور')
+                    ->label('ط¨ط­ط«')
+                    ->placeholder('ط§ط¨ط­ط« ظپظٹ ظ…ظƒطھط¨ط© ط§ظ„طµظˆط±')
                     ->live(debounce: 400),
                 Select::make('folder_id')
-                    ->label('المجلد')
-                    ->options(fn (): array => ['' => 'كل المجلدات'] + self::folderOptions())
+                    ->label('ط§ظ„ظ…ط¬ظ„ط¯')
+                    ->options(fn (): array => ['' => 'ظƒظ„ ط§ظ„ظ…ط¬ظ„ط¯ط§طھ'] + self::folderOptions())
                     ->native(false)
                     ->live(),
                 CheckboxList::make('media_asset_ids')
-                    ->label('اختر الصور من المكتبة')
+                    ->label('ط§ط®طھط± ط§ظ„طµظˆط± ظ…ظ† ط§ظ„ظ…ظƒطھط¨ط©')
                     ->options(fn (Get $get): array => self::imageOptions(
                         search: $get('search'),
                         folderId: $get('folder_id'),
@@ -55,12 +55,12 @@ class InsertMediaAssetImageAction
                     ->bulkToggleable()
                     ->live()
                     ->required()
-                    ->helperText('اختر صورة واحدة أو عدة صور من مكتبة الوسائط لإدراجها داخل المحتوى.'),
+                    ->helperText('ط§ط®طھط± طµظˆط±ط© ظˆط§ط­ط¯ط© ط£ظˆ ط¹ط¯ط© طµظˆط± ظ…ظ† ظ…ظƒطھط¨ط© ط§ظ„ظˆط³ط§ط¦ط· ظ„ط¥ط¯ط±ط§ط¬ظ‡ط§ ط¯ط§ط®ظ„ ط§ظ„ظ…ط­طھظˆظ‰.'),
                 TextInput::make('alt')
-                    ->label('النص البديل')
+                    ->label('ط§ظ„ظ†طµ ط§ظ„ط¨ط¯ظٹظ„')
                     ->maxLength(255)
                     ->visible(fn (Get $get): bool => count(array_filter($get('media_asset_ids') ?? [])) === 1)
-                    ->helperText('يطبق النص البديل المخصص عند اختيار صورة واحدة فقط.'),
+                    ->helperText('ظٹط·ط¨ظ‚ ط§ظ„ظ†طµ ط§ظ„ط¨ط¯ظٹظ„ ط§ظ„ظ…ط®طµطµ ط¹ظ†ط¯ ط§ط®طھظٹط§ط± طµظˆط±ط© ظˆط§ط­ط¯ط© ظپظ‚ط·.'),
             ])
             ->action(function (array $arguments, array $data, RichEditor $component): void {
                 $assets = self::resolveAssets($data['media_asset_ids'] ?? []);
@@ -89,7 +89,7 @@ class InsertMediaAssetImageAction
                             EditorCommand::make('updateAttributes', arguments: [
                                 'image',
                                 [
-                                    'id' => 'media-asset:' . $asset->getKey(),
+                                    'id' => 'media-asset:'.$asset->getKey(),
                                     'alt' => filled($data['alt'] ?? null) ? $data['alt'] : self::assetAltText($asset),
                                     'src' => $imageSrc,
                                 ],
@@ -115,7 +115,7 @@ class InsertMediaAssetImageAction
                                     return [
                                         'type' => 'image',
                                         'attrs' => [
-                                            'id' => 'media-asset:' . $asset->getKey(),
+                                            'id' => 'media-asset:'.$asset->getKey(),
                                             'alt' => count($data['media_asset_ids'] ?? []) === 1 && filled($data['alt'] ?? null)
                                                 ? $data['alt']
                                                 : self::assetAltText($asset),
@@ -255,7 +255,7 @@ HTML;
         return <<<HTML
 <div class="media-hub-editor-library-option">
     <span class="media-hub-editor-library-option__thumb is-fallback">
-        <span class="media-hub-editor-library-option__fallback-icon">صورة</span>
+        <span class="media-hub-editor-library-option__fallback-icon">طµظˆط±ط©</span>
     </span>
     <span class="media-hub-editor-library-option__title">{$title}</span>
 </div>
@@ -313,6 +313,6 @@ HTML;
         $power = min((int) floor(log($bytes, 1024)), count($units) - 1);
         $value = $bytes / (1024 ** $power);
 
-        return number_format($value, $power === 0 ? 0 : 1) . ' ' . $units[$power];
+        return number_format($value, $power === 0 ? 0 : 1).' '.$units[$power];
     }
 }

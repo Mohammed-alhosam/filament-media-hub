@@ -1,12 +1,12 @@
 <?php
 
-namespace Ministry\FilamentMediaHub\Models;
+namespace Alhosam\FilamentMediaHub\Models;
 
+use Alhosam\FilamentMediaHub\Support\MediaHub;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
-use Ministry\FilamentMediaHub\Support\MediaHub;
 
 class MediaUsage extends Model
 {
@@ -39,7 +39,3 @@ class MediaUsage extends Model
         return $this->morphTo();
     }
 }
-
-
-
-

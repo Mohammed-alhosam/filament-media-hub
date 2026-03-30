@@ -1,10 +1,14 @@
 <?php
 
+use Alhosam\FilamentMediaHub\Models\MediaAsset;
+use Alhosam\FilamentMediaHub\Models\MediaFolder;
+use Alhosam\FilamentMediaHub\Models\MediaUsage;
+
 return [
     'models' => [
-        'media_asset' => \Ministry\FilamentMediaHub\Models\MediaAsset::class,
-        'media_folder' => \Ministry\FilamentMediaHub\Models\MediaFolder::class,
-        'media_usage' => \Ministry\FilamentMediaHub\Models\MediaUsage::class,
+        'media_asset' => MediaAsset::class,
+        'media_folder' => MediaFolder::class,
+        'media_usage' => MediaUsage::class,
         'user' => null,
     ],
 
@@ -35,4 +39,3 @@ return [
         ],
     ],
 ];
-

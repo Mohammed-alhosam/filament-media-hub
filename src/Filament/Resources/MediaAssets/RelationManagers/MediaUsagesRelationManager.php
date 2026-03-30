@@ -1,6 +1,6 @@
 <?php
 
-namespace Ministry\FilamentMediaHub\Filament\Resources\MediaAssets\RelationManagers;
+namespace Alhosam\FilamentMediaHub\Filament\Resources\MediaAssets\RelationManagers;
 
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Tables\Columns\TextColumn;
@@ -11,7 +11,7 @@ class MediaUsagesRelationManager extends RelationManager
 {
     protected static string $relationship = 'usages';
 
-    protected static ?string $title = 'أماكن الاستخدام';
+    protected static ?string $title = 'ط£ظ…ط§ظƒظ† ط§ظ„ط§ط³طھط®ط¯ط§ظ…';
 
     public function isReadOnly(): bool
     {
@@ -24,19 +24,19 @@ class MediaUsagesRelationManager extends RelationManager
             ->defaultSort('created_at', 'desc')
             ->columns([
                 TextColumn::make('usable_type')
-                    ->label('النوع')
+                    ->label('ط§ظ„ظ†ظˆط¹')
                     ->formatStateUsing(fn (?string $state): string => $this->formatUsableType($state)),
                 TextColumn::make('usable_id')
-                    ->label('السجل')
+                    ->label('ط§ظ„ط³ط¬ظ„')
                     ->badge(),
                 TextColumn::make('context')
-                    ->label('السياق')
-                    ->placeholder('عام'),
+                    ->label('ط§ظ„ط³ظٹط§ظ‚')
+                    ->placeholder('ط¹ط§ظ…'),
                 TextColumn::make('position')
-                    ->label('الترتيب')
+                    ->label('ط§ظ„طھط±طھظٹط¨')
                     ->placeholder('-'),
                 TextColumn::make('created_at')
-                    ->label('أضيف في')
+                    ->label('ط£ط¶ظٹظپ ظپظٹ')
                     ->dateTime('Y-m-d h:i A'),
             ])
             ->headerActions([])

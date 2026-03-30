@@ -1,7 +1,8 @@
 <?php
 
-namespace Ministry\FilamentMediaHub\Models;
+namespace Alhosam\FilamentMediaHub\Models;
 
+use Alhosam\FilamentMediaHub\Support\MediaHub;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -10,7 +11,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
-use Ministry\FilamentMediaHub\Support\MediaHub;
 
 class MediaFolder extends Model
 {
@@ -47,13 +47,13 @@ class MediaFolder extends Model
 
             if ($folder->exists && ! $folder->canMoveToParent($parentId)) {
                 throw ValidationException::withMessages([
-                    'parent_id' => 'لا يمكن جعل المجلد الأب نفس المجلد أو أحد أبنائه.',
+                    'parent_id' => 'ظ„ط§ ظٹظ…ظƒظ† ط¬ط¹ظ„ ط§ظ„ظ…ط¬ظ„ط¯ ط§ظ„ط£ط¨ ظ†ظپط³ ط§ظ„ظ…ط¬ظ„ط¯ ط£ظˆ ط£ط­ط¯ ط£ط¨ظ†ط§ط¦ظ‡.',
                 ]);
             }
 
             if ($name !== '' && static::nameExistsInLevel($name, $parentId, $folder->exists ? $folder->getKey() : null)) {
                 throw ValidationException::withMessages([
-                    'name' => 'يوجد مجلد آخر بالاسم نفسه داخل هذا المستوى.',
+                    'name' => 'ظٹظˆط¬ط¯ ظ…ط¬ظ„ط¯ ط¢ط®ط± ط¨ط§ظ„ط§ط³ظ… ظ†ظپط³ظ‡ ط¯ط§ط®ظ„ ظ‡ط°ط§ ط§ظ„ظ…ط³طھظˆظ‰.',
                 ]);
             }
         });
@@ -181,7 +181,3 @@ class MediaFolder extends Model
             ->values();
     }
 }
-
-
-
-

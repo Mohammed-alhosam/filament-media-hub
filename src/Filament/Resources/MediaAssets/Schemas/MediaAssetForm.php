@@ -1,9 +1,9 @@
 <?php
 
-namespace Ministry\FilamentMediaHub\Filament\Resources\MediaAssets\Schemas;
+namespace Alhosam\FilamentMediaHub\Filament\Resources\MediaAssets\Schemas;
 
-use Ministry\FilamentMediaHub\Filament\Support\ResourceForm;
-use Ministry\FilamentMediaHub\Models\MediaFolder;
+use Alhosam\FilamentMediaHub\Filament\Support\ResourceForm;
+use Alhosam\FilamentMediaHub\Models\MediaFolder;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Select;
@@ -27,7 +27,7 @@ class MediaAssetForm
             View::make('filament-media-hub::resources.media-assets.components.edit-asset-preview')
                 ->visible(fn (?string $operation, mixed $record): bool => $operation === 'edit' && filled($record?->source()))
                 ->columnSpanFull(),
-            Section::make('الملف')
+            Section::make('ط§ظ„ظ…ظ„ظپ')
                 ->schema([
                     Hidden::make('upload_items')
                         ->default([]),
@@ -35,7 +35,7 @@ class MediaAssetForm
                         ->default(0)
                         ->dehydrated(false),
                     FileUpload::make('asset_files')
-                        ->label('ملفات الوسائط')
+                        ->label('ظ…ظ„ظپط§طھ ط§ظ„ظˆط³ط§ط¦ط·')
                         ->disk('public')
                         ->storeFiles(false)
                         ->multiple()
@@ -65,10 +65,10 @@ class MediaAssetForm
                             $set('active_upload_index', $activeIndex);
                             self::fillEditableFieldsFromUploadItem($uploadItems[$activeIndex], $set);
                         })
-                        ->helperText('يمكنك رفع ملف واحد أو عدة ملفات دفعة واحدة. عند النقر على أي صورة سيتم عرض بياناتها في نفس النموذج أسفلها.')
+                        ->helperText('ظٹظ…ظƒظ†ظƒ ط±ظپط¹ ظ…ظ„ظپ ظˆط§ط­ط¯ ط£ظˆ ط¹ط¯ط© ظ…ظ„ظپط§طھ ط¯ظپط¹ط© ظˆط§ط­ط¯ط©. ط¹ظ†ط¯ ط§ظ„ظ†ظ‚ط± ط¹ظ„ظ‰ ط£ظٹ طµظˆط±ط© ط³ظٹطھظ… ط¹ط±ط¶ ط¨ظٹط§ظ†ط§طھظ‡ط§ ظپظٹ ظ†ظپط³ ط§ظ„ظ†ظ…ظˆط°ط¬ ط£ط³ظپظ„ظ‡ط§.')
                         ->columnSpanFull(),
                     FileUpload::make('asset_file')
-                        ->label('استبدال الملف')
+                        ->label('ط§ط³طھط¨ط¯ط§ظ„ ط§ظ„ظ…ظ„ظپ')
                         ->disk('public')
                         ->storeFiles(false)
                         ->visible(fn (string $operation): bool => $operation === 'edit')
@@ -85,43 +85,43 @@ class MediaAssetForm
 
                             self::fillMetadataFromUploadedFile($file, $set);
                         })
-                        ->helperText('يمكنك استبدال الملف الحالي مع الحفاظ على الأصل نفسه وبياناته.')
+                        ->helperText('ظٹظ…ظƒظ†ظƒ ط§ط³طھط¨ط¯ط§ظ„ ط§ظ„ظ…ظ„ظپ ط§ظ„ط­ط§ظ„ظٹ ظ…ط¹ ط§ظ„ط­ظپط§ط¸ ط¹ظ„ظ‰ ط§ظ„ط£طµظ„ ظ†ظپط³ظ‡ ظˆط¨ظٹط§ظ†ط§طھظ‡.')
                         ->columnSpanFull(),
                     View::make('filament-media-hub::resources.media-assets.components.upload-items-editor')
                         ->visible(fn (Get $get, string $operation): bool => $operation === 'create' && count(self::uploadItems($get)) > 0)
                         ->columnSpanFull(),
                 ]),
-            Section::make('البيانات الأساسية')
+            Section::make('ط§ظ„ط¨ظٹط§ظ†ط§طھ ط§ظ„ط£ط³ط§ط³ظٹط©')
                 ->schema([
-                    ResourceForm::translatable('title', 'العنوان'),
+                    ResourceForm::translatable('title', 'ط§ظ„ط¹ظ†ظˆط§ظ†'),
                     Select::make('folder_id')
-                        ->label('المجلد')
+                        ->label('ط§ظ„ظ…ط¬ظ„ط¯')
                         ->options(fn (): array => MediaFolder::query()->orderBy('name')->pluck('name', 'id')->all())
                         ->searchable()
                         ->preload(),
                     Select::make('visibility')
-                        ->label('الظهور')
+                        ->label('ط§ظ„ط¸ظ‡ظˆط±')
                         ->options([
-                            'public' => 'عام',
-                            'private' => 'خاص',
+                            'public' => 'ط¹ط§ظ…',
+                            'private' => 'ط®ط§طµ',
                         ])
                         ->default('public')
                         ->required(),
                     TextInput::make('mime_type')
-                        ->label('نوع الملف')
+                        ->label('ظ†ظˆط¹ ط§ظ„ظ…ظ„ظپ')
                         ->disabled()
                         ->dehydrated(false),
                     TextInput::make('extension')
-                        ->label('الامتداد')
+                        ->label('ط§ظ„ط§ظ…طھط¯ط§ط¯')
                         ->disabled()
                         ->dehydrated(false),
                     Toggle::make('is_active')
-                        ->label('نشط')
+                        ->label('ظ†ط´ط·')
                         ->default(true),
-                    ResourceForm::translatable('alt_text', 'النص البديل')->columnSpanFull(),
-                    ResourceForm::translatable('caption', 'التعليق')->columnSpanFull(),
-                    ResourceForm::translatable('description', 'الوصف')->columnSpanFull(),
-                    ResourceForm::translatable('credit', 'حقوق الاستخدام')->columnSpanFull(),
+                    ResourceForm::translatable('alt_text', 'ط§ظ„ظ†طµ ط§ظ„ط¨ط¯ظٹظ„')->columnSpanFull(),
+                    ResourceForm::translatable('caption', 'ط§ظ„طھط¹ظ„ظٹظ‚')->columnSpanFull(),
+                    ResourceForm::translatable('description', 'ط§ظ„ظˆطµظپ')->columnSpanFull(),
+                    ResourceForm::translatable('credit', 'ط­ظ‚ظˆظ‚ ط§ظ„ط§ط³طھط®ط¯ط§ظ…')->columnSpanFull(),
                 ])
                 ->columns(2),
         ]);
@@ -162,7 +162,6 @@ class MediaAssetForm
     }
 
     /**
-     * @param  mixed  $state
      * @return array<int, UploadedFile|TemporaryUploadedFile>
      */
     protected static function extractUploadedFiles(mixed $state): array
@@ -317,8 +316,3 @@ class MediaAssetForm
         $set('extension', data_get($item, 'extension'));
     }
 }
-
-
-
-
-

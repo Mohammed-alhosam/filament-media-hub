@@ -1,10 +1,10 @@
 <?php
 
-namespace Ministry\FilamentMediaHub\Commands;
+namespace Alhosam\FilamentMediaHub\Commands;
 
+use Alhosam\FilamentMediaHub\Filament\Plugins\FilamentMediaHubPlugin;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Schema;
-use Ministry\FilamentMediaHub\Filament\Plugins\FilamentMediaHubPlugin;
 
 class MediaHubDoctorCommand extends Command
 {
@@ -20,7 +20,7 @@ class MediaHubDoctorCommand extends Command
             'media_assets_table' => Schema::hasTable('media_assets'),
             'media_folders_table' => Schema::hasTable('media_folders'),
             'media_usages_table' => Schema::hasTable('media_usages'),
-            'published_css_asset' => is_file(public_path('css/ministry/filament-media-hub/filament-media-hub-package.css')),
+            'published_css_asset' => is_file(public_path('css/alhosam/filament-media-hub/filament-media-hub-package.css')),
         ];
 
         $this->table(

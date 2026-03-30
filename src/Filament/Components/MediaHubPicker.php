@@ -1,6 +1,6 @@
 <?php
 
-namespace Ministry\FilamentMediaHub\Filament\Components;
+namespace Alhosam\FilamentMediaHub\Filament\Components;
 
 use Closure;
 use Filament\Forms\Components\Field;
@@ -9,24 +9,24 @@ class MediaHubPicker extends Field
 {
     protected string $view = 'filament-media-hub::components.media-hub-picker';
 
-    protected string | Closure | null $pickerLabel = null;
+    protected string|Closure|null $pickerLabel = null;
 
-    protected string | Closure | null $usageContext = null;
+    protected string|Closure|null $usageContext = null;
 
     /**
      * @var array<int, string> | Closure
      */
-    protected array | Closure $pickerTypes = ['image'];
+    protected array|Closure $pickerTypes = ['image'];
 
-    protected bool | Closure $isMultiplePicker = false;
+    protected bool|Closure $isMultiplePicker = false;
 
-    protected string | Closure | null $uploadField = null;
+    protected string|Closure|null $uploadField = null;
 
-    protected bool | Closure $isLibraryOnly = false;
+    protected bool|Closure $isLibraryOnly = false;
 
     public static function featured(
         string $name = 'featured_media_asset_id',
-        string $label = 'الصورة الرئيسية',
+        string $label = 'ط§ظ„طµظˆط±ط© ط§ظ„ط±ط¦ظٹط³ظٹط©',
     ): static {
         return static::make($name)
             ->label($label)
@@ -39,7 +39,7 @@ class MediaHubPicker extends Field
 
     public static function gallery(
         string $name = 'gallery_media_asset_ids',
-        string $label = 'معرض الصور',
+        string $label = 'ظ…ط¹ط±ط¶ ط§ظ„طµظˆط±',
     ): static {
         return static::make($name)
             ->label($label)
@@ -52,7 +52,7 @@ class MediaHubPicker extends Field
 
     public static function documents(
         string $name = 'document_media_asset_ids',
-        string $label = 'المرفقات',
+        string $label = 'ط§ظ„ظ…ط±ظپظ‚ط§طھ',
     ): static {
         return static::make($name)
             ->label($label)
@@ -63,7 +63,7 @@ class MediaHubPicker extends Field
             ->context('documents');
     }
 
-    public function pickerLabel(string | Closure | null $label): static
+    public function pickerLabel(string|Closure|null $label): static
     {
         $this->pickerLabel = $label;
 
@@ -73,7 +73,7 @@ class MediaHubPicker extends Field
     /**
      * @param  array<int, string> | Closure  $types
      */
-    public function pickerTypes(array | Closure $types): static
+    public function pickerTypes(array|Closure $types): static
     {
         $this->pickerTypes = $types;
 
@@ -95,7 +95,7 @@ class MediaHubPicker extends Field
         return $this->pickerTypes(['document']);
     }
 
-    public function multiple(bool | Closure $condition = true): static
+    public function multiple(bool|Closure $condition = true): static
     {
         $this->isMultiplePicker = $condition;
 
@@ -109,21 +109,21 @@ class MediaHubPicker extends Field
         return $this;
     }
 
-    public function uploadField(string | Closure | null $name): static
+    public function uploadField(string|Closure|null $name): static
     {
         $this->uploadField = $name;
 
         return $this;
     }
 
-    public function libraryOnly(bool | Closure $condition = true): static
+    public function libraryOnly(bool|Closure $condition = true): static
     {
         $this->isLibraryOnly = $condition;
 
         return $this;
     }
 
-    public function context(string | Closure | null $context): static
+    public function context(string|Closure|null $context): static
     {
         $this->usageContext = $context;
 

@@ -2,9 +2,9 @@
     /** @var \App\Models\MediaAsset $record */
     $record = $getRecord();
     $typeLabels = [
-        'image' => 'صورة',
-        'video' => 'فيديو',
-        'document' => 'مستند',
+        'image' => 'ط·آµط¸ث†ط·آ±ط·آ©',
+        'video' => 'ط¸ظ¾ط¸ظ¹ط·آ¯ط¸ظ¹ط¸ث†',
+        'document' => 'ط¸â€¦ط·آ³ط·ع¾ط¸â€ ط·آ¯',
     ];
     $typeColors = [
         'image' => 'bg-emerald-50 text-emerald-700 ring-emerald-200',
@@ -47,7 +47,7 @@
             </span>
 
             <span class="inline-flex items-center rounded-full px-2.5 py-1 text-[10px] font-semibold ring-1 backdrop-blur-sm {{ $typeColors[$record->type] ?? $typeColors['document'] }}">
-                {{ $typeLabels[$record->type] ?? 'ملف' }}
+                {{ $typeLabels[$record->type] ?? 'ط¸â€¦ط¸â€‍ط¸ظ¾' }}
             </span>
         </div>
     </div>
@@ -56,25 +56,25 @@
         <div class="min-w-0">
             <h3 class="truncate text-sm font-semibold text-slate-900">{{ $record->displayTitle() }}</h3>
             <p class="mt-1 truncate text-xs text-slate-500">
-                {{ $record->folder?->name ?? 'بدون مجلد' }}
+                {{ $record->folder?->name ?? 'ط·آ¨ط·آ¯ط¸ث†ط¸â€  ط¸â€¦ط·آ¬ط¸â€‍ط·آ¯' }}
             </p>
         </div>
 
         <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-600">
             <div class="rounded-xl bg-slate-50 px-2.5 py-2">
-                <div class="mb-1 text-[10px] text-slate-400">الحجم</div>
+                <div class="mb-1 text-[10px] text-slate-400">ط·آ§ط¸â€‍ط·آ­ط·آ¬ط¸â€¦</div>
                 <div class="font-semibold text-slate-700">{{ $size }}</div>
             </div>
 
             <div class="rounded-xl bg-slate-50 px-2.5 py-2">
-                <div class="mb-1 text-[10px] text-slate-400">الاستخدام</div>
+                <div class="mb-1 text-[10px] text-slate-400">ط·آ§ط¸â€‍ط·آ§ط·آ³ط·ع¾ط·آ®ط·آ¯ط·آ§ط¸â€¦</div>
                 <div class="font-semibold text-slate-700">{{ $record->usages_count ?? 0 }}</div>
             </div>
         </div>
 
         <div class="flex items-center justify-between text-[11px] text-slate-500">
             <span class="{{ $record->is_active ? 'text-emerald-600' : 'text-rose-500' }}">
-                {{ $record->is_active ? 'نشط' : 'غير نشط' }}
+                {{ $record->is_active ? 'ط¸â€ ط·آ´ط·آ·' : 'ط·ط›ط¸ظ¹ط·آ± ط¸â€ ط·آ´ط·آ·' }}
             </span>
             <span>{{ $record->updated_at?->diffForHumans() }}</span>
         </div>

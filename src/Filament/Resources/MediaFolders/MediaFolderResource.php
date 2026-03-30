@@ -1,32 +1,31 @@
 <?php
 
-namespace Ministry\FilamentMediaHub\Filament\Resources\MediaFolders;
+namespace Alhosam\FilamentMediaHub\Filament\Resources\MediaFolders;
 
+use Alhosam\FilamentMediaHub\Filament\Resources\MediaFolders\Pages\CreateMediaFolder;
+use Alhosam\FilamentMediaHub\Filament\Resources\MediaFolders\Pages\EditMediaFolder;
+use Alhosam\FilamentMediaHub\Filament\Resources\MediaFolders\Pages\ListMediaFolders;
+use Alhosam\FilamentMediaHub\Filament\Resources\MediaFolders\Schemas\MediaFolderForm;
+use Alhosam\FilamentMediaHub\Filament\Resources\MediaFolders\Tables\MediaFoldersTable;
+use Alhosam\FilamentMediaHub\Support\MediaHub;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
-use Ministry\FilamentMediaHub\Filament\Resources\MediaFolders\Pages\CreateMediaFolder;
-use Ministry\FilamentMediaHub\Filament\Resources\MediaFolders\Pages\EditMediaFolder;
-use Ministry\FilamentMediaHub\Filament\Resources\MediaFolders\Pages\ListMediaFolders;
-use Ministry\FilamentMediaHub\Filament\Resources\MediaFolders\Schemas\MediaFolderForm;
-use Ministry\FilamentMediaHub\Filament\Resources\MediaFolders\Tables\MediaFoldersTable;
-use Ministry\FilamentMediaHub\Models\MediaFolder;
-use Ministry\FilamentMediaHub\Support\MediaHub;
 
 class MediaFolderResource extends Resource
 {
     protected static bool $shouldRegisterNavigation = false;
 
-    protected static string | BackedEnum | null $navigationIcon = Heroicon::OutlinedFolder;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedFolder;
 
-    protected static string | \UnitEnum | null $navigationGroup = 'الصفحة الرئيسية والإعدادات';
+    protected static string|\UnitEnum|null $navigationGroup = 'ط§ظ„طµظپط­ط© ط§ظ„ط±ط¦ظٹط³ظٹط© ظˆط§ظ„ط¥ط¹ط¯ط§ط¯ط§طھ';
 
-    protected static ?string $modelLabel = 'مجلد وسائط';
+    protected static ?string $modelLabel = 'ظ…ط¬ظ„ط¯ ظˆط³ط§ط¦ط·';
 
-    protected static ?string $pluralModelLabel = 'مجلدات الوسائط';
+    protected static ?string $pluralModelLabel = 'ظ…ط¬ظ„ط¯ط§طھ ط§ظ„ظˆط³ط§ط¦ط·';
 
     protected static ?int $navigationSort = 71;
 

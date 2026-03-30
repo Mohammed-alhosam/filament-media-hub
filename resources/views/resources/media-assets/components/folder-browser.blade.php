@@ -2,12 +2,12 @@
     <div class="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm">
         <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
-                <h2 class="text-base font-semibold text-slate-900">مجلدات مكتبة الوسائط</h2>
-                <p class="mt-1 text-sm text-slate-500">اختر مجلدًا لتصفية الملفات بسرعة، أو اعرض جميع العناصر مرة واحدة.</p>
+                <h2 class="text-base font-semibold text-slate-900">ط¸â€¦ط·آ¬ط¸â€‍ط·آ¯ط·آ§ط·ع¾ ط¸â€¦ط¸ئ’ط·ع¾ط·آ¨ط·آ© ط·آ§ط¸â€‍ط¸ث†ط·آ³ط·آ§ط·آ¦ط·آ·</h2>
+                <p class="mt-1 text-sm text-slate-500">ط·آ§ط·آ®ط·ع¾ط·آ± ط¸â€¦ط·آ¬ط¸â€‍ط·آ¯ط¸â€¹ط·آ§ ط¸â€‍ط·ع¾ط·آµط¸ظ¾ط¸ظ¹ط·آ© ط·آ§ط¸â€‍ط¸â€¦ط¸â€‍ط¸ظ¾ط·آ§ط·ع¾ ط·آ¨ط·آ³ط·آ±ط·آ¹ط·آ©ط·إ’ ط·آ£ط¸ث† ط·آ§ط·آ¹ط·آ±ط·آ¶ ط·آ¬ط¸â€¦ط¸ظ¹ط·آ¹ ط·آ§ط¸â€‍ط·آ¹ط¸â€ ط·آ§ط·آµط·آ± ط¸â€¦ط·آ±ط·آ© ط¸ث†ط·آ§ط·آ­ط·آ¯ط·آ©.</p>
             </div>
 
             <div class="rounded-2xl bg-slate-50 px-4 py-2 text-xs text-slate-500">
-                ملفات خارج المجلدات: <span class="font-semibold text-slate-800">{{ $uncategorizedAssetsCount }}</span>
+                ط¸â€¦ط¸â€‍ط¸ظ¾ط·آ§ط·ع¾ ط·آ®ط·آ§ط·آ±ط·آ¬ ط·آ§ط¸â€‍ط¸â€¦ط·آ¬ط¸â€‍ط·آ¯ط·آ§ط·ع¾: <span class="font-semibold text-slate-800">{{ $uncategorizedAssetsCount }}</span>
             </div>
         </div>
 
@@ -22,8 +22,8 @@
                         <x-filament::icon icon="heroicon-o-squares-2x2" class="h-5 w-5" />
                     </span>
                     <span>
-                        <span class="block text-sm font-semibold">جميع الوسائط</span>
-                        <span class="mt-1 block text-xs opacity-80">كل الملفات بدون استثناء</span>
+                        <span class="block text-sm font-semibold">ط·آ¬ط¸â€¦ط¸ظ¹ط·آ¹ ط·آ§ط¸â€‍ط¸ث†ط·آ³ط·آ§ط·آ¦ط·آ·</span>
+                        <span class="mt-1 block text-xs opacity-80">ط¸ئ’ط¸â€‍ ط·آ§ط¸â€‍ط¸â€¦ط¸â€‍ط¸ظ¾ط·آ§ط·ع¾ ط·آ¨ط·آ¯ط¸ث†ط¸â€  ط·آ§ط·آ³ط·ع¾ط·آ«ط¸â€ ط·آ§ط·طŒ</span>
                     </span>
                 </span>
 
@@ -46,7 +46,7 @@
                         <span class="min-w-0">
                             <span class="block truncate text-sm font-semibold">{{ $folder->name }}</span>
                             <span class="mt-1 block truncate text-xs opacity-80">
-                                {{ $folder->assets_count > 0 ? 'يحتوي على ملفات جاهزة للاستخدام' : 'مجلد فارغ حاليًا' }}
+                                {{ $folder->assets_count > 0 ? 'ط¸ظ¹ط·آ­ط·ع¾ط¸ث†ط¸ظ¹ ط·آ¹ط¸â€‍ط¸â€° ط¸â€¦ط¸â€‍ط¸ظ¾ط·آ§ط·ع¾ ط·آ¬ط·آ§ط¸â€،ط·آ²ط·آ© ط¸â€‍ط¸â€‍ط·آ§ط·آ³ط·ع¾ط·آ®ط·آ¯ط·آ§ط¸â€¦' : 'ط¸â€¦ط·آ¬ط¸â€‍ط·آ¯ ط¸ظ¾ط·آ§ط·آ±ط·ط› ط·آ­ط·آ§ط¸â€‍ط¸ظ¹ط¸â€¹ط·آ§' }}
                             </span>
                         </span>
                     </span>
@@ -62,14 +62,14 @@
     <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
         <div>
             @if (filled($activeFolderId))
-                <span class="font-medium text-slate-800">يتم الآن عرض ملفات المجلد المحدد فقط.</span>
+                <span class="font-medium text-slate-800">ط¸ظ¹ط·ع¾ط¸â€¦ ط·آ§ط¸â€‍ط·آ¢ط¸â€  ط·آ¹ط·آ±ط·آ¶ ط¸â€¦ط¸â€‍ط¸ظ¾ط·آ§ط·ع¾ ط·آ§ط¸â€‍ط¸â€¦ط·آ¬ط¸â€‍ط·آ¯ ط·آ§ط¸â€‍ط¸â€¦ط·آ­ط·آ¯ط·آ¯ ط¸ظ¾ط¸â€ڑط·آ·.</span>
             @else
-                <span class="font-medium text-slate-800">يتم الآن عرض جميع ملفات المكتبة.</span>
+                <span class="font-medium text-slate-800">ط¸ظ¹ط·ع¾ط¸â€¦ ط·آ§ط¸â€‍ط·آ¢ط¸â€  ط·آ¹ط·آ±ط·آ¶ ط·آ¬ط¸â€¦ط¸ظ¹ط·آ¹ ط¸â€¦ط¸â€‍ط¸ظ¾ط·آ§ط·ع¾ ط·آ§ط¸â€‍ط¸â€¦ط¸ئ’ط·ع¾ط·آ¨ط·آ©.</span>
             @endif
         </div>
 
         <div class="text-xs text-slate-500">
-            يمكنك استخدام البحث والفلاتر مع المجلد المحدد لنتائج أدق.
+            ط¸ظ¹ط¸â€¦ط¸ئ’ط¸â€ ط¸ئ’ ط·آ§ط·آ³ط·ع¾ط·آ®ط·آ¯ط·آ§ط¸â€¦ ط·آ§ط¸â€‍ط·آ¨ط·آ­ط·آ« ط¸ث†ط·آ§ط¸â€‍ط¸ظ¾ط¸â€‍ط·آ§ط·ع¾ط·آ± ط¸â€¦ط·آ¹ ط·آ§ط¸â€‍ط¸â€¦ط·آ¬ط¸â€‍ط·آ¯ ط·آ§ط¸â€‍ط¸â€¦ط·آ­ط·آ¯ط·آ¯ ط¸â€‍ط¸â€ ط·ع¾ط·آ§ط·آ¦ط·آ¬ ط·آ£ط·آ¯ط¸â€ڑ.
         </div>
     </div>
 </div>
